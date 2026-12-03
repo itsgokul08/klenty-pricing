@@ -469,14 +469,14 @@ const ic=n=&gt;`&lt;svg viewBox=&quot;0 0 16 16&quot; width=&quot;14&quot; heigh
 // what the chosen Multi-Channel tier includes; changes with the slider
 function pillsHtml(t,plus){
   const x=plus?&#x27;+&#x27;:&#x27;&#x27;, pl=(n,w)=&gt;num(n)+x+&#x27; &#x27;+w+(n===1&amp;&amp;!plus?&#x27;&#x27;:&#x27;s&#x27;);
-  const P=[[&#x27;users&#x27;,`${num(t[0])}${x} prospects/month`],[&#x27;mail&#x27;,`${num(t[0]*EMAILS_PER_CONTACT)}${x} emails/month`],[&#x27;users&#x27;,&#x27;Unlimited users&#x27;,&#x27;grn&#x27;],
-    [&#x27;mail&#x27;,pl(t[6],&#x27;email ID&#x27;)],[&#x27;globe&#x27;,pl(t[7],&#x27;domain&#x27;)],[&#x27;phone&#x27;,`${num(t[3])}${x} dials/month`],[&#x27;hash&#x27;,`${num(t[5])}${x} US numbers`],[&#x27;ai&#x27;,`${num(t[4])}${x} AI credits`]];
+  const P=[[&#x27;users&#x27;,`${num(t[0])}${x} prospects`],[&#x27;mail&#x27;,`${num(t[0]*EMAILS_PER_CONTACT)}${x} emails`],[&#x27;users&#x27;,&#x27;Unlimited users&#x27;,&#x27;grn&#x27;],
+    [&#x27;mail&#x27;,pl(t[6],&#x27;email ID&#x27;)],[&#x27;globe&#x27;,pl(t[7],&#x27;domain&#x27;)],[&#x27;phone&#x27;,`${num(t[3])}${x} dials`],[&#x27;hash&#x27;,`${num(t[5])}${x} US numbers`],[&#x27;ai&#x27;,`${num(t[4])}${x} AI credits`]];
   return `&lt;ul class=&quot;pills&quot; aria-label=&quot;Included in this plan&quot;&gt;${P.map(([i,l,k])=&gt;`&lt;li class=&quot;${k||&#x27;&#x27;}&quot;&gt;${ic(i)}${l}&lt;/li&gt;`).join(&#x27;&#x27;)}&lt;/ul&gt;`;
 }
 // what the chosen dial volume includes (Dials Only); changes with the slider
 function callPillsHtml(i,plus){
   const C=PRICING.calling, x=plus?&#x27;+&#x27;:&#x27;&#x27;;
-  const P=[[&#x27;phone&#x27;,`${num(C.rungs[i])}${x} dials/day`],[&#x27;phone&#x27;,`${num(C.rungs[i]*C.days)}${x} dials/month`],[&#x27;users&#x27;,&#x27;Unlimited users&#x27;,&#x27;grn&#x27;],[&#x27;hash&#x27;,`${C.numbers[i]}${x} US numbers`]];
+  const P=[[&#x27;phone&#x27;,`${num(C.rungs[i])}${x} dials/day`],[&#x27;phone&#x27;,`${num(C.rungs[i]*C.days)}${x} dials`],[&#x27;users&#x27;,&#x27;Unlimited users&#x27;,&#x27;grn&#x27;],[&#x27;hash&#x27;,`${C.numbers[i]}${x} US numbers`]];
   return `&lt;ul class=&quot;pills&quot; aria-label=&quot;Included in this plan&quot;&gt;${P.map(([n,l,k])=&gt;`&lt;li class=&quot;${k||&#x27;&#x27;}&quot;&gt;${ic(n)}${l}&lt;/li&gt;`).join(&#x27;&#x27;)}&lt;/ul&gt;`;
 }
 function renderCard(){
@@ -1045,14 +1045,14 @@ const ic=n=&gt;`&lt;svg viewBox=&quot;0 0 16 16&quot; width=&quot;14&quot; heigh
 // what the chosen Multi-Channel tier includes; changes with the slider
 function pillsHtml(t,plus){
   const x=plus?&#x27;+&#x27;:&#x27;&#x27;, pl=(n,w)=&gt;num(n)+x+&#x27; &#x27;+w+(n===1&amp;&amp;!plus?&#x27;&#x27;:&#x27;s&#x27;);
-  const P=[[&#x27;users&#x27;,`${num(t[0])}${x} prospects/month`],[&#x27;mail&#x27;,`${num(t[0]*EMAILS_PER_CONTACT)}${x} emails/month`],[&#x27;users&#x27;,&#x27;Unlimited users&#x27;,&#x27;grn&#x27;],
-    [&#x27;mail&#x27;,pl(t[6],&#x27;email ID&#x27;)],[&#x27;globe&#x27;,pl(t[7],&#x27;domain&#x27;)],[&#x27;phone&#x27;,`${num(t[3])}${x} dials/month`],[&#x27;hash&#x27;,`${num(t[5])}${x} US numbers`],[&#x27;ai&#x27;,`${num(t[4])}${x} AI credits`]];
+  const P=[[&#x27;users&#x27;,`${num(t[0])}${x} prospects`],[&#x27;mail&#x27;,`${num(t[0]*EMAILS_PER_CONTACT)}${x} emails`],[&#x27;users&#x27;,&#x27;Unlimited users&#x27;,&#x27;grn&#x27;],
+    [&#x27;mail&#x27;,pl(t[6],&#x27;email ID&#x27;)],[&#x27;globe&#x27;,pl(t[7],&#x27;domain&#x27;)],[&#x27;phone&#x27;,`${num(t[3])}${x} dials`],[&#x27;hash&#x27;,`${num(t[5])}${x} US numbers`],[&#x27;ai&#x27;,`${num(t[4])}${x} AI credits`]];
   return `&lt;ul class=&quot;pills&quot; aria-label=&quot;Included in this plan&quot;&gt;${P.map(([i,l,k])=&gt;`&lt;li class=&quot;${k||&#x27;&#x27;}&quot;&gt;${ic(i)}${l}&lt;/li&gt;`).join(&#x27;&#x27;)}&lt;/ul&gt;`;
 }
 // what the chosen dial volume includes (Dials Only); changes with the slider
 function callPillsHtml(i,plus){
   const C=PRICING.calling, x=plus?&#x27;+&#x27;:&#x27;&#x27;;
-  const P=[[&#x27;phone&#x27;,`${num(C.rungs[i])}${x} dials/day`],[&#x27;phone&#x27;,`${num(C.rungs[i]*C.days)}${x} dials/month`],[&#x27;users&#x27;,&#x27;Unlimited users&#x27;,&#x27;grn&#x27;],[&#x27;hash&#x27;,`${C.numbers[i]}${x} US numbers`]];
+  const P=[[&#x27;phone&#x27;,`${num(C.rungs[i])}${x} dials/day`],[&#x27;phone&#x27;,`${num(C.rungs[i]*C.days)}${x} dials`],[&#x27;users&#x27;,&#x27;Unlimited users&#x27;,&#x27;grn&#x27;],[&#x27;hash&#x27;,`${C.numbers[i]}${x} US numbers`]];
   return `&lt;ul class=&quot;pills&quot; aria-label=&quot;Included in this plan&quot;&gt;${P.map(([n,l,k])=&gt;`&lt;li class=&quot;${k||&#x27;&#x27;}&quot;&gt;${ic(n)}${l}&lt;/li&gt;`).join(&#x27;&#x27;)}&lt;/ul&gt;`;
 }
 function renderCard(){

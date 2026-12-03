@@ -478,14 +478,14 @@ const ic=n=>`<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke=
 // what the chosen Multi-Channel tier includes; changes with the slider
 function pillsHtml(t,plus){
   const x=plus?'+':'', pl=(n,w)=>num(n)+x+' '+w+(n===1&&!plus?'':'s');
-  const P=[['users',`${num(t[0])}${x} prospects/month`],['mail',`${num(t[0]*EMAILS_PER_CONTACT)}${x} emails/month`],['users','Unlimited users','grn'],
-    ['mail',pl(t[6],'email ID')],['globe',pl(t[7],'domain')],['phone',`${num(t[3])}${x} dials/month`],['hash',`${num(t[5])}${x} US numbers`],['ai',`${num(t[4])}${x} AI credits`]];
+  const P=[['users',`${num(t[0])}${x} prospects`],['mail',`${num(t[0]*EMAILS_PER_CONTACT)}${x} emails`],['users','Unlimited users','grn'],
+    ['mail',pl(t[6],'email ID')],['globe',pl(t[7],'domain')],['phone',`${num(t[3])}${x} dials`],['hash',`${num(t[5])}${x} US numbers`],['ai',`${num(t[4])}${x} AI credits`]];
   return `<ul class="pills" aria-label="Included in this plan">${P.map(([i,l,k])=>`<li class="${k||''}">${ic(i)}${l}</li>`).join('')}</ul>`;
 }
 // what the chosen dial volume includes (Dials Only); changes with the slider
 function callPillsHtml(i,plus){
   const C=PRICING.calling, x=plus?'+':'';
-  const P=[['phone',`${num(C.rungs[i])}${x} dials/day`],['phone',`${num(C.rungs[i]*C.days)}${x} dials/month`],['users','Unlimited users','grn'],['hash',`${C.numbers[i]}${x} US numbers`]];
+  const P=[['phone',`${num(C.rungs[i])}${x} dials/day`],['phone',`${num(C.rungs[i]*C.days)}${x} dials`],['users','Unlimited users','grn'],['hash',`${C.numbers[i]}${x} US numbers`]];
   return `<ul class="pills" aria-label="Included in this plan">${P.map(([n,l,k])=>`<li class="${k||''}">${ic(n)}${l}</li>`).join('')}</ul>`;
 }
 function renderCard(){
