@@ -66,7 +66,7 @@
   .ok li::before{content:"";flex:none;width:14px;height:14px;margin-top:2px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none'%3E%3Cpath d='M3 7.5l2.8 2.6L12 4' stroke='%230eb54e' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat}
 
   /* purple panel */
-  .card{width:484px;flex:none;padding:36px;border:1px solid #5c37d2;border-radius:12px;color:#fff;background:linear-gradient(180deg,#3f1d9e 0%,#5c37d2 55%,#7552e6 100%)}
+  .card{width:484px;flex:none;padding:36px 30px;border:1px solid #5c37d2;border-radius:12px;color:#fff;background:linear-gradient(180deg,#3f1d9e 0%,#5c37d2 55%,#7552e6 100%)}
   .card.adv{border-color:#1f3f9e;background:radial-gradient(70% 55% at 90% 100%,rgba(34,195,166,.55) 0,transparent 70%),linear-gradient(180deg,#2f5fd0 0%,#1f3f9e 45%,#132a6b 100%)}
   .ch{display:flex;justify-content:space-between;gap:16px;min-height:95px}
   .ch h2{font-size:26px;line-height:30px;font-weight:600;letter-spacing:-.3px;margin:0 0 4px}
@@ -126,8 +126,8 @@
   .noadd-w{padding:14px 0 6px}
   .noadd{padding:14px 18px;border-radius:12px;background:rgba(12,6,70,.18);border:1px solid rgba(255,255,255,.2);font-size:14px;line-height:21px;color:rgba(255,255,255,.8)}
 
-  .pills{list-style:none;margin:-6px 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-  .pills li{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.28);font-size:13px;line-height:20px;font-weight:600;white-space:nowrap;box-shadow:0 1px 6px rgba(10,4,60,.13),inset 0 1px 0 rgba(255,255,255,.1)}
+  .pills{list-style:none;margin:-6px 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:8px 6px}
+  .pills li{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.28);font-size:12.5px;line-height:20px;font-weight:600;white-space:nowrap;box-shadow:0 1px 6px rgba(10,4,60,.13),inset 0 1px 0 rgba(255,255,255,.1)}
   .pills li svg{flex:none;opacity:1;width:15px;height:15px;stroke-width:1.6}
   .pills li.grn{background:rgba(23,167,90,.85);border-color:rgba(95,227,154,.75);color:#fff}
   .list{list-style:none;margin:0;padding:20px 0;display:flex;flex-direction:column;gap:10px}
@@ -475,11 +475,12 @@ const ICON={
   hash:'<path d="M3 6h11M2 10h11M6.5 2 5 14M11 2 9.5 14"/>',
   ai:'<path d="M8 1.5 9.4 6.6 14.5 8 9.4 9.4 8 14.5 6.6 9.4 1.5 8 6.6 6.6Z"/>'};
 const ic=n=>`<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
-// what the chosen Multi-Channel tier includes; changes with the slider
+// what the chosen Multi-Channel tier includes; changes with the slider.
+// Order and sizes are chosen so the 8 pills fit three rows at every tier.
 function pillsHtml(t,plus){
-  const x=plus?'+':'', pl=(n,w)=>num(n)+x+' '+w+(n===1&&!plus?'':'s');
-  const P=[['users',`${num(t[0])}${x} prospects`],['mail',`${num(t[0]*EMAILS_PER_CONTACT)}${x} emails`],['users','Unlimited users','grn'],
-    ['mail',pl(t[6],'email ID')],['globe',pl(t[7],'domain')],['phone',`${num(t[3])}${x} dials`],['hash',`${num(t[5])}${x} US numbers`],['ai',`${num(t[4])}${x} AI credits`]];
+  const x='', pl=(n,w)=>num(n)+' '+w+(n===1?'':'s');
+  const P=[['users',`${num(t[0])}${plus?'+':''} prospects`],['mail',`${num(t[0]*EMAILS_PER_CONTACT)}${x} emails`],['users','Unlimited users','grn'],
+    ['mail',pl(t[6],'email ID')],['phone',`${num(t[3])}${x} dials`],['globe',pl(t[7],'domain')],['hash',`${num(t[5])}${x} US numbers`],['ai',`${num(t[4])}${x} AI credits`]];
   return `<ul class="pills" aria-label="Included in this plan">${P.map(([i,l,k])=>`<li class="${k||''}">${ic(i)}${l}</li>`).join('')}</ul>`;
 }
 // what the chosen dial volume includes (Dials Only); changes with the slider
