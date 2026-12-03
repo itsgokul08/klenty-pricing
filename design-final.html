@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Klenty Pricing — Final</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@700&family=Poppins:wght@400;500;600;700&family=Red+Hat+Text:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  /* All values are taken from the Figma file "Klenty Web Design 2" → Pricing → Pricing — Prototype */
+  :root{--brand:#504EE4;--navy:#120155;--head:'Red Hat Text',system-ui,sans-serif;--text:'Poppins',system-ui,sans-serif}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--text);background:#fff;color:#16162a;-webkit-font-smoothing:antialiased}
+  button{font-family:inherit;cursor:pointer}
+
+  /* navbar */
+  .nav{height:68px;background:#fff;border-bottom:1px solid #dbdbdb;position:relative;z-index:2}
+  .nav .in{max-width:1328px;height:100%;margin:0 auto;display:flex;align-items:center}
+  .nav .logo{display:block;width:135px;height:41px;margin-right:35px}
+  .nav .links{display:flex;gap:30px}
+  .nav a{font-size:14px;font-weight:500;color:#0d144a;text-decoration:none}
+  .nav .right{margin-left:auto;display:flex;align-items:center;gap:16px}
+  .nav .login{margin-right:58px}
+  .nav .b{height:48px;width:172px;border-radius:4px;font-size:14px;text-transform:uppercase;display:grid;place-items:center}
+  .nav .b1{border:1px solid var(--brand);background:#fff;color:var(--brand);font-family:'Inter',sans-serif;font-weight:700}
+  .nav .b2{border:0;background:var(--brand);color:#fff;font-weight:600}
+
+  /* hero */
+  .hero{position:relative;padding-top:74px;text-align:center}
+  .hero::before{content:"";position:absolute;inset:-68px 0 auto;height:776px;z-index:-1;
+    background:linear-gradient(#f8f3ff,rgba(248,243,255,0))}
+  .hero::after{content:"";position:absolute;inset:-28px 0 auto;height:657px;z-index:-1;opacity:.55;
+    background-image:linear-gradient(#e4d5fa 1px,transparent 1px),linear-gradient(90deg,#e4d5fa 1px,transparent 1px);background-size:98px 98px;background-position:center top;
+    -webkit-mask-image:radial-gradient(60% 72% at 50% 40%,#000 0,transparent 72%);mask-image:radial-gradient(60% 72% at 50% 40%,#000 0,transparent 72%)}
+  h1{font-family:var(--head);font-weight:700;font-size:40px;line-height:53px;letter-spacing:-.8px;color:var(--navy);margin:0}
+  .lead{font-size:16px;line-height:24px;color:#3d3c7d;margin:12px 0 31px}
+
+  /* billing toggle */
+  .billing{display:inline-flex;height:49px;background:#f5f5fa;border:1px solid #e7e7ef;border-radius:999px;padding:4px}
+  .billing button{border:0;background:transparent;border-radius:999px;font-size:14px;font-weight:600;color:#6b6b80;padding:0 16px;height:39px;display:flex;align-items:center;gap:6px}
+  .billing #b-annual{min-width:154px;justify-content:center;white-space:nowrap}
+  .billing #b-quarter{width:100px;justify-content:center}
+  .billing button.on{background:#fff;color:#16162a;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  .billing .save{color:#14a76c;font-weight:700}
+
+  /* card */
+  .wrap{width:1050px;max-width:calc(100% - 32px);margin:42px auto 0}
+  .box{display:flex;gap:12px;align-items:flex-start;min-height:684px;padding:16px 20px;border:1px solid #dcdbea;border-radius:12px;background:linear-gradient(#fff,#f1f1f7)}
+  .left{width:512px;flex:none;padding:12px 0 0 12px}
+  .lbl{font-size:15px;line-height:23px;font-weight:600;color:#232352;margin:0}
+  .chips{display:flex;gap:16px;margin-top:11px}
+  .chip{width:156px;height:53px;flex:none;background:#fff;border:1px solid #e6e5ef;border-radius:8px;font-size:16px;line-height:27px;font-weight:600;color:var(--navy);padding:0}
+  .chip.on{background:#f4f4ff;border-color:var(--brand);color:#532bf4}
+  .chip:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+  .feats h3{font-size:15px;line-height:23px;font-weight:600;color:#232352;margin:40px 0 16px}
+  .fgrid{display:grid;grid-template-columns:238px 238px;column-gap:24px;row-gap:14px;align-items:start}
+  .gh{font-size:13px;line-height:20px;font-weight:600;color:#43428c;margin-bottom:4px}
+  .addf{margin-top:18px;padding:14px 16px;border:1px dashed #c9c8e6;border-radius:12px;transition:border-color .2s,background .2s}
+  .addf.on{border-style:solid;border-color:var(--brand);background:#f7f6ff}
+  .addf .gh{display:flex;align-items:center;gap:8px}
+  .addf .tag{font-size:10px;line-height:16px;font-weight:600;padding:0 7px;border-radius:999px;background:#eeedfb;color:var(--brand)}
+  .addf.on .tag{background:var(--brand);color:#fff}
+  .addf ul.ok{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
+  .ok{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+  .ok li{display:flex;gap:10px;font-size:12px;line-height:18px;color:#43428c}
+  .ok li::before{content:"";flex:none;width:14px;height:14px;margin-top:2px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none'%3E%3Cpath d='M3 7.5l2.8 2.6L12 4' stroke='%230eb54e' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat}
+
+  /* purple panel */
+  .card{width:484px;flex:none;padding:36px;border:1px solid #5c37d2;border-radius:12px;color:#fff;background:linear-gradient(180deg,#3f1d9e 0%,#5c37d2 55%,#7552e6 100%)}
+  .card.adv{border-color:#1f3f9e;background:radial-gradient(70% 55% at 90% 100%,rgba(34,195,166,.55) 0,transparent 70%),linear-gradient(180deg,#2f5fd0 0%,#1f3f9e 45%,#132a6b 100%)}
+  .ch{display:flex;justify-content:space-between;gap:16px;min-height:95px}
+  .ch h2{font-size:26px;line-height:30px;font-weight:600;letter-spacing:-.3px;margin:0 0 4px}
+  .sub{font-size:12px;line-height:18px;width:240px}
+  .pr{text-align:right;flex:none;width:169px}
+  .amt{font-family:var(--head);font-weight:600;font-size:42px;line-height:42px;letter-spacing:-.8px}
+  .amt.txt{font-size:30px}
+  .was{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:6px}
+  .was s{font-size:15px;line-height:23px;opacity:.6}
+  .sv{font-size:11.5px;line-height:17px;font-weight:600;padding:2px 9px;border-radius:999px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3)}
+  .per{font-size:13px;line-height:20px;opacity:.75;margin-top:4px;white-space:nowrap}
+
+  .dseg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:18px;padding:4px;border-radius:12px;background:rgba(255,255,255,.16)}
+  .dseg button{border:0;border-radius:9px;background:transparent;color:#fff;padding:9px 10px;display:flex;flex-direction:column;align-items:center;gap:1px}
+  .dseg b{font-size:14px;line-height:21px;font-weight:600}
+  .dseg small{font-size:12px;line-height:18px;opacity:.75}
+  .dseg button.on{background:#fff;color:var(--brand);box-shadow:0 2px 6px rgba(0,0,0,.15)}
+  .dseg button.on small{opacity:.8}
+  .card.adv .dseg button.on{color:#1f3f9e}
+
+  .cfg{padding:20px 0}
+  .lr{display:flex;justify-content:space-between;font-size:14px;line-height:21px}
+  .lr span{opacity:.75}
+  .lr b{font-weight:600}
+  .rng{position:relative;height:24px;margin-top:2px}
+  .rng input{position:absolute;inset:0;width:100%;margin:0;background:transparent;-webkit-appearance:none;appearance:none;z-index:1;cursor:pointer}
+  .rng input::-webkit-slider-runnable-track{height:6px;border-radius:20px;background:transparent}
+  .rng input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-5px;border-radius:50%;background:#fff;border:0;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+  .rng input::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:0}
+  .rng input:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:20px}
+  .trk{position:absolute;left:0;right:0;top:9px;height:6px;border-radius:20px;background:rgba(255,255,255,.25);overflow:hidden}
+  .trk i{position:absolute;left:0;top:0;bottom:0;background:#fff;border-radius:20px}
+  .tk{position:absolute;top:7px;width:2px;height:10px;margin-left:-1px;background:rgba(255,255,255,.45)}
+  .ticks{display:flex;justify-content:space-between;margin-top:6px;font-size:11.5px;line-height:17px;opacity:.65}
+  .ticks button{all:unset;cursor:pointer;color:#fff}
+  .ticks button:hover{text-decoration:underline}
+  .ticks button.on{font-weight:600}
+
+  .tbox{padding:0 0 22px}
+  .th{font-size:11.5px;line-height:17px;font-weight:600;letter-spacing:.9px;text-transform:uppercase;opacity:.85;margin-bottom:6px}
+  .atiles{display:flex;flex-direction:column;gap:8px}
+  .atile{display:flex;align-items:center;gap:14px;min-height:62px;width:100%;text-align:left;color:#fff;padding:10px 12px 10px 16px;border-radius:12px;background:rgba(12,6,70,.18);border:1px solid rgba(255,255,255,.2)}
+  .atile.on{background:rgba(12,6,70,.28);border-color:rgba(255,255,255,.35)}
+  .atile:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  .abx{width:22px;height:22px;flex:none;border-radius:6px;border:1px solid rgba(255,255,255,.6);display:grid;place-items:center;font-size:13px;font-weight:600;line-height:1}
+  .atile.on .abx{background:#fff;border-color:#fff;color:var(--brand)}
+  .card.adv .atile.on .abx{color:#1f3f9e}
+  .dn{flex:1;display:flex;flex-direction:column;gap:1px;min-width:0}
+  .dn b{font-size:14px;line-height:21px;font-weight:500;display:flex;align-items:center}
+  .dn small{font-size:12px;line-height:18px;opacity:.72;white-space:nowrap}
+  .new{margin-left:14px;background:#0eb54e;border-radius:4px;padding:1px 6px;font-size:9.5px;line-height:14px;font-weight:700;letter-spacing:.3px}
+  .dp{font-size:14px;line-height:21px;font-weight:600;white-space:nowrap}
+  .dp em{font-style:normal;font-weight:400;opacity:.7}
+  .readout{display:grid;grid-template-columns:96px 1fr;gap:10px 16px;align-items:center;margin-top:16px}
+  .readout span{font-size:13px;line-height:18px;opacity:.75}
+  .readout b{display:block;text-align:center;padding:12px 16px;border-radius:12px;background:rgba(12,6,70,.18);border:1px solid rgba(255,255,255,.2);font-family:var(--head);font-size:24px;line-height:30px;font-weight:600;letter-spacing:-.3px}
+  .noadd-w{padding:14px 0 6px}
+  .noadd{padding:14px 18px;border-radius:12px;background:rgba(12,6,70,.18);border:1px solid rgba(255,255,255,.2);font-size:14px;line-height:21px;color:rgba(255,255,255,.8)}
+
+  .pills{list-style:none;margin:-6px 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+  .pills li{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);font-size:12px;line-height:18px;font-weight:500;white-space:nowrap}
+  .pills li svg{flex:none;opacity:.85}
+  .pills li.grn{background:rgba(14,181,78,.4);border-color:rgba(110,231,160,.55);color:#e3ffee}
+  .list{list-style:none;margin:0;padding:20px 0;display:flex;flex-direction:column;gap:10px}
+  .list li{display:flex;gap:12px;font-size:12px;line-height:19px;padding-top:2px}
+  .list li::before{content:"✓";flex:none;width:20px;height:20px;margin-top:-1px;border:1px solid rgba(255,255,255,.7);border-radius:50%;display:grid;place-items:center;font-size:10px;line-height:14px}
+  .list li.info::before{content:"i"}
+  .list em{font-style:normal;opacity:.75}
+  .cta{width:100%;height:49px;border:1px solid #fff;border-radius:4px;background:#fff;color:#5c37d2;font-size:14px;line-height:21px;font-weight:600;text-transform:uppercase}
+  .card.adv .cta{color:#1f3f9e}
+
+  /* FAQ */
+  #faq{width:954px;max-width:calc(100% - 32px);margin:118px auto 0;padding-bottom:140px}
+  .fq{border-bottom:1px solid #eeedf2}
+  .fqh{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0 20px;cursor:pointer;font-size:16px;line-height:24px;font-weight:600;color:#3d2c7c}
+  .fq:first-child .fqh{padding-top:0}
+  .fq.open .fqh{padding-bottom:16px}
+  .fqh:focus-visible{outline:2px solid var(--brand);outline-offset:4px;border-radius:6px}
+  .fqi{position:relative;flex:none;width:24px;height:24px;border-radius:50%;background:#f3edff}
+  .fqi::before,.fqi::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:2px;border-radius:1px;background:var(--brand);transform:translate(-50%,-50%)}
+  .fqi::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .25s,opacity .25s}
+  .fq.open .fqi::after{transform:translate(-50%,-50%) rotate(180deg);opacity:0}
+  .fqa{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s ease-out}
+  .fqa p{overflow:hidden;margin:0;max-width:698px;font-size:14px;line-height:21px;color:#3d3c7d}
+  .fq.open .fqa{grid-template-rows:1fr}
+  .fq.open .fqa p{padding-bottom:20px}
+
+  @media (max-width:1080px){
+    .nav .links,.nav .login{display:none}
+    .box{flex-direction:column;align-items:stretch}
+    .left,.card{width:auto}
+    .fgrid{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+<nav class="nav"><div class="in">
+  <a href="#" aria-label="Klenty home"><svg class="logo" width="135" height="41" viewBox="0 0 135 41" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true">
+<path d="M39.2128 32V9.835L44.2348 9.06V22.359L49.8148 16.004H55.3638L48.8538 23.165L55.8288 32H49.5668L44.2348 24.932V32H39.2128ZM57.952 32V9.928L62.974 9.153V32H57.952ZM74.6017 32.31C73.031 32.31 71.605 31.9483 70.3237 31.225C69.063 30.481 68.0504 29.489 67.2857 28.249C66.5417 26.9883 66.1697 25.583 66.1697 24.033C66.1697 22.4623 66.521 21.057 67.2237 19.817C67.9264 18.577 68.8874 17.5953 70.1067 16.872C71.326 16.128 72.7004 15.756 74.2297 15.756C75.7797 15.756 77.1437 16.1177 78.3217 16.841C79.4997 17.5643 80.4194 18.5667 81.0807 19.848C81.7627 21.1087 82.1037 22.5657 82.1037 24.219V25.304H71.0987C71.264 25.9033 71.5224 26.4303 71.8737 26.885C72.225 27.3397 72.659 27.691 73.1757 27.939C73.6924 28.187 74.2504 28.311 74.8497 28.311C75.511 28.311 76.1104 28.1973 76.6477 27.97C77.2057 27.7427 77.6604 27.412 78.0117 26.978L81.3287 29.737C80.2954 30.6463 79.2517 31.3077 78.1977 31.721C77.1437 32.1137 75.945 32.31 74.6017 32.31ZM71.0987 22.452H77.4537C77.309 21.8733 77.0817 21.3773 76.7717 20.964C76.4617 20.5507 76.0897 20.2303 75.6557 20.003C75.2217 19.7757 74.736 19.662 74.1987 19.662C73.682 19.662 73.2067 19.7757 72.7727 20.003C72.3594 20.2097 72.008 20.5197 71.7187 20.933C71.45 21.3463 71.2434 21.8527 71.0987 22.452ZM85.2284 32V16.004H90.2504V18.608C90.8704 17.678 91.6041 16.9753 92.4514 16.5C93.3194 16.004 94.2701 15.756 95.3034 15.756C96.3367 15.756 97.2461 15.9937 98.0314 16.469C98.8374 16.9237 99.4677 17.5643 99.9224 18.391C100.377 19.197 100.604 20.1373 100.604 21.212V32H95.5824V22.669C95.5824 21.7597 95.3344 21.0363 94.8384 20.499C94.3631 19.9617 93.7224 19.693 92.9164 19.693C92.3791 19.693 91.8831 19.8067 91.4284 20.034C90.9944 20.2407 90.6017 20.5713 90.2504 21.026V32H85.2284ZM112.234 32.31C110.354 32.31 108.928 31.876 107.956 31.008C106.985 30.14 106.499 28.8587 106.499 27.164V19.879H103.399V16.004H106.499V11.571L111.521 10.548V16.004H115.799V19.879H111.521V26.172C111.521 26.8747 111.676 27.3707 111.986 27.66C112.317 27.9493 112.865 28.094 113.629 28.094C113.919 28.094 114.208 28.0733 114.497 28.032C114.787 27.9907 115.179 27.8977 115.675 27.753V31.814C115.221 31.9587 114.663 32.0723 114.001 32.155C113.34 32.2583 112.751 32.31 112.234 32.31ZM120.326 38.789C119.664 38.789 118.972 38.7063 118.249 38.541V34.325C118.435 34.3457 118.652 34.3663 118.9 34.387C119.168 34.4283 119.447 34.449 119.737 34.449C120.419 34.449 120.956 34.3043 121.349 34.015C121.762 33.7463 122.093 33.3537 122.341 32.837L122.589 32.31L116.699 16.004H122.248L125.441 26.327L129.099 16.004H134.524L127.332 33.798C126.836 35.0173 126.278 35.9887 125.658 36.712C125.058 37.456 124.325 37.983 123.457 38.293C122.609 38.6237 121.566 38.789 120.326 38.789Z" fill="#190B41"/>
+<mask id="kl-m" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="2" width="29" height="36"><path d="M0 4.31162C0 3.03495 1.03495 2 2.31162 2H29V38H2.31162C1.03495 38 0 36.9651 0 35.6884V20V4.31162Z" fill="#D9D9D9"/></mask>
+<g mask="url(#kl-m)">
+<use xlink:href="#kl-s0" fill="#0070FF"/><use xlink:href="#kl-s0" fill="url(#kl-p0)"/><use xlink:href="#kl-s0" fill="url(#kl-p1)"/>
+<use xlink:href="#kl-s1" fill="#3FE8FF"/><use xlink:href="#kl-s1" fill="url(#kl-p2)"/><use xlink:href="#kl-s1" fill="url(#kl-p3)"/>
+<g filter="url(#kl-f)"><path d="M46.5898 -7C46.9819 -7 47.3281 -6.80436 47.5371 -6.50586L21.9199 19.1855C21.4703 19.6366 21.4703 20.3663 21.9199 20.8174L47.5361 46.5059C47.3271 46.8041 46.9817 47 46.5898 47H42.7627C42.4566 46.9999 42.1629 46.8784 41.9463 46.6621L16.0693 20.8174C15.6177 20.366 15.6177 19.634 16.0693 19.1826L41.9463 -6.66211C42.1629 -6.87842 42.4566 -6.99992 42.7627 -7H46.5898Z" fill="url(#kl-p4)"/></g>
+</g>
+<defs>
+<filter id="kl-f" x="13.6177" y="-8.69091" width="35.1865" height="57.3818" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/><feOffset dx="-0.42187"/><feGaussianBlur stdDeviation="0.845457"/><feComposite in2="hardAlpha" operator="out"/><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.16 0"/><feBlend mode="normal" in2="BackgroundImageFix" result="e"/><feBlend mode="normal" in="SourceGraphic" in2="e" result="shape"/></filter>
+<linearGradient id="kl-p0" x1="-5.74186" y1="20.0024" x2="27.8188" y2="20.0024" gradientUnits="userSpaceOnUse"><stop stop-color="#7000FF"/><stop offset="0.792473" stop-color="#0047A1"/></linearGradient>
+<linearGradient id="kl-p1" x1="36.3148" y1="4.77167" x2="-7.03116" y2="4.77167" gradientUnits="userSpaceOnUse"><stop stop-color="#9154F4"/><stop offset="1" stop-color="#4C2EC7"/></linearGradient>
+<linearGradient id="kl-p2" x1="47.3761" y1="19.0279" x2="9.60037" y2="20.0142" gradientUnits="userSpaceOnUse"><stop stop-color="#8558FF"/><stop offset="1" stop-color="#3FE8FF"/></linearGradient>
+<linearGradient id="kl-p3" x1="43.6618" y1="19.9795" x2="9.60001" y2="20.0005" gradientUnits="userSpaceOnUse"><stop offset="0.184229" stop-color="#8558FF"/><stop offset="1" stop-color="#08E1FF"/></linearGradient>
+<linearGradient id="kl-p4" x1="53.5286" y1="19.9766" x2="15.1248" y2="20.0005" gradientUnits="userSpaceOnUse"><stop offset="0.184229" stop-color="#8558FF"/><stop offset="1" stop-color="#41E8FF"/></linearGradient>
+<path id="kl-s0" d="M7.34375 19.186C6.89807 19.6363 6.89824 20.3616 7.34375 20.812L24.3604 38.0024H-5.85938C-6.49771 38.0024 -7.01562 37.4845 -7.01562 36.8462V3.15869C-7.01562 2.52036 -6.49771 2.00244 -5.85938 2.00244H24.3545L7.34375 19.186Z"/>
+<path id="kl-s1" d="M38.6084 -3.3208L16.0771 19.1831C15.6256 19.6345 15.6256 20.3665 16.0771 20.8179L38.6084 43.3208V44.1206H33.7539L10.5361 20.8159C10.087 20.365 10.0871 19.636 10.5361 19.1851L33.7539 -4.11963H38.6084V-3.3208Z"/>
+</defs>
+</svg></a>
+  <div class="links"><a href="#">Features</a><a href="#">Integration</a><a href="#">Customer Stories</a><a href="#">Pricing</a><a href="#">Resources</a></div>
+  <div class="right"><a href="#" class="login">Log In</a><button class="b b1">Schedule Demo</button><button class="b b2">Sign up for free</button></div>
+</div></nav>
+
+<header class="hero">
+  <h1>Unlimited Users On Every Plan</h1>
+  <p class="lead">Pay only for the volume you need — not per seat. Start with a 14-day free trial.</p>
+  <div class="billing" role="group" aria-label="Billing period"><button id="b-annual" class="on">Annual <span class="save">Save 17%</span></button><button id="b-quarter">Quarterly</button></div>
+</header>
+
+<main class="wrap">
+  <div class="box">
+    <div class="left">
+      <p class="lbl">Pick your channel</p>
+      <div class="chips" id="prod"></div>
+      <div class="feats" id="feats"></div>
+    </div>
+    <div class="card" id="card"></div>
+  </div>
+</main>
+
+<section id="faq" aria-label="Frequently asked questions"></section>
+
+<script>
+/* Pricing logic follows kl-pricing.netlify.app */
+const PRICING = {
+  // [contacts, annual, quarterly]
+  starter:  { unit:'contacts', salesAbove:'200K+', tiers:[[15000,50,60],[25000,72,90],[50000,125,150],[100000,320,400]] },
+  // [prospects, annual, quarterly, dials/month, AI credits, US numbers, email IDs, domains]
+  business: { unit:'prospects', salesAbove:'150K+', tiers:[[8000,100,120,1000,2500,2,5,1],[12000,150,180,1500,3750,3,5,1],[25000,250,300,2500,6250,5,10,2],[40000,400,480,4000,10000,10,15,3],[80000,700,840,7000,17500,15,30,4],[150000,1200,1440,12000,30000,30,50,5]] },
+  // dials/day rungs; annual Basic = dials/month x $0.03, quarterly Basic from the published table;
+  // Advanced adds a platform fee stepped on dials/month [upTo, annual, quarterly]
+  calling:  { rungs:[250,350,500,750,1000,1250,1500], q:[180,250,360,540,725,910,1100], numbers:[5,7,10,15,20,25,30],
+              days:20, rate:0.03, platform:[[10000,100,120],[25000,150,180],[null,200,240]] },
+};
+const EMAILS_PER_CONTACT=5;
+// add-ons are priced on the plan's monthly dials (same rate on both terms)
+const ciFee=calls=>Math.min(2100,100+50*Math.max(0,Math.ceil(calls/5000)-1));
+const dpFee=calls=>200+100*(Math.max(1,Math.ceil(calls/5000))-1);
+const PRODUCTS=[['starter','','Email Only'],['business','','Multi-Channel'],['calling','','Dials Only']];
+const F = {
+  starter: [
+    ['Email Deliverability',['Custom Domain Tracking','Random Intervals','Email Volume Control']],
+    ['Sales Ops',['Email Analytics','API Connections','Zapier Integration','CSV Uploads']],
+    ['Reply Optimization',['Email Analytics','A/B Testing','Engagement Live Feed']],
+    ['Email Personalization',['Merge Fields','Liquid Templates','Preview & Edit','Approve Before Sending']],
+  ],
+  business: [
+    ['Cold Calling',['Number Auto-Rotation','SmartLists','AI VM &amp; IVR Detection','AI Outcome Detection','Rep360°','AI Conversation Tracking','Topics']],
+    ['CRM',['Integrations','Sales Stage Automation','CRM Plugin','Auto-Import and Export','Bidirectional Field Mapping','Triggers and Actions']],
+    ['Multichannel Outreach',['1-Click-to-Call Dialer','Social Selling','SMS Automation']],
+    ['Account-Based Selling',['Action AI','Account Prioritization','Account Stages','Account Coverage','Account-Based Execution','Account Panel']],
+  ],
+  // what the "Dialer + Call Intelligence" add-on unlocks on Multi-Channel
+  ciAddon: ['Power Dialer','Parallel Dialer','Number Reputation Management','Battlecards','Call Scorecards','Coaching Summary','Objection Detection','Topic Tracking','AI Notes','Action AI'],
+  basic: [
+    ['Dialling',['Click-to-Call Dialer','Machine Detection','1-Click Voicemail Drop']],
+    ['Numbers &amp; connectivity',['Local Presence','Number Auto-Rotation','Country Code Matching','Incoming Call Routing']],
+    ['Recording &amp; tracking',['Call Recordings','Call Transcripts','Conversation Tracking']],
+    ['Sales Ops',['SmartLists &amp; Priority Center','Rep360° View','Call Reports','CRM Integrations','Export Call &amp; Prospect Data']],
+  ],
+  advanced: [
+    ['Dialling',['Power Dialer','Parallel Dialer']],
+    ['Numbers &amp; connectivity',['Number Reputation Management']],
+    ['Call Intelligence',['Battlecards','Call Scorecards','Objection Detection','Outcome Detection','Topic Tracking','Coaching Summary','AI Notes','Action AI']],
+  ],
+};
+const ENTERPRISE=['Custom contact & email volume','Custom dial limits','Dedicated CSM','SSO & security review','Custom integrations','SLA & uptime guarantees'];
+const FAQS={
+  starter:[
+    ['How many emails can I send?','Email volume is tied to your contact tier. Pick from 15K, 25K, 50K, 100K, or 200K contacts — each contact can receive up to 5 emails. So a 15K plan gives you up to 75K emails, a 50K plan up to 250K emails, and so on.'],
+    ['Are email accounts unlimited?','Yes. Connect as many mailboxes as you need on every tier — no per-account charge.'],
+    ['Is email warmup included?','Yes. Automatic email warmup is included on all Email Only tiers at no extra cost.'],
+    ['Can I switch from another tool easily?','Yes. Import your contacts and sequences via CSV in minutes. Moving from another tool? Our team helps with migration at no extra cost.'],
+    ['What happens if I need more volume?','Upgrade to a higher tier anytime. Above 200K contacts, pricing is custom — talk to Sales for an Enterprise quote.'],
+    ['Is Klenty GDPR compliant?','Yes. Built-in unsubscribe management, automatic bounce handling, and full data deletion support. Your outreach stays compliant out of the box.'],
+  ],
+  business:[
+    ['What channels are included?','Email, LinkedIn, calls, SMS, and WhatsApp — all from one platform. No separate subscriptions needed.'],
+    ['How do prospect limits work?','Choose a tier based on active prospects — from 8K ($100/mo) to 150K ($1,200/mo). Each prospect can be reached across every channel.'],
+    ['Can I add a power dialer?','Yes. The Power &amp; Parallel Dialer with Call Intelligence is a $100/mo add-on. Dynamic Presence (local area-code dialing) is an additional $200/mo.'],
+    ['Is there a mobile app?','Yes. The Klenty mobile app lets your reps manage tasks, make calls, and track activity on the go — available on iOS and Android.'],
+    ['What do I get on Enterprise?','Above 150K prospects, pricing is custom. Enterprise adds custom prospect &amp; email volume, custom dial limits, and a dedicated CSM.'],
+    ['Is there a free trial?','Yes. Try Multi-Channel free for 14 days — email, LinkedIn, calling, everything included. No credit card needed.'],
+  ],
+  calling:[
+    ['What if my team needs more dials?','Upgrade your tier anytime — from 250 to 1,500 dials/day. Need more than 1,500? Talk to Sales for Enterprise volume.'],
+    ['Are phone numbers included?','Yes. Basic includes 5 US numbers. Dynamic Presence ($200/mo add-on) lets you call from local area codes.'],
+    ['Can we bring our own numbers to Klenty?','Yes. You can bring your existing phone numbers into Klenty. Also, the Basic plan comes with 5 US numbers that we provide for you to use.'],
+    ['Can I add calling to Multi-Channel instead?','Yes. The Power &amp; Parallel Dialer ($100/mo) can be added as an add-on to any Multi-Channel plan.'],
+    ['Is there a free trial for the dialer?','Yes. Try the full dialer free for 14 days — power dialing, call recording, everything included. No credit card needed.'],
+    ['What call coaching features are included?','Advanced Dialer includes real-time AI coaching during live calls, automatic call scoring, full transcription, and call recording. Basic includes recording and voicemail drop.'],
+  ],
+};
+
+const S={p:'business',annual:true,vol:{starter:0,business:0,calling:0},ci:false,dp:false,dialer:'basic'};
+const $=id=>document.getElementById(id), k=n=>(n/1000)+'K', money=n=>'$'+Math.round(n).toLocaleString('en-US');
+const num=n=>Math.round(n).toLocaleString('en-US');
+const stops=p=>p==='calling'?[...PRICING.calling.rungs.map(num),'1,500+']:[...PRICING[p].tiers.map(t=>k(t[0])),PRICING[p].salesAbove];
+const isSales=p=>S.vol[p]===stops(p).length-1;
+const li=(t,info)=>`<li class="${info?'info':''}">${t}</li>`;
+
+// monthly dials the current plan carries (drives add-on prices)
+function planCalls(){
+  if(S.p==='business') return PRICING.business.tiers[Math.min(S.vol.business,PRICING.business.tiers.length-1)][3];
+  if(S.p==='calling') return PRICING.calling.rungs[Math.min(S.vol.calling,PRICING.calling.rungs.length-1)]*PRICING.calling.days;
+  return 0;
+}
+function dialerPrice(d,i){
+  const C=PRICING.calling, calls=C.rungs[i]*C.days;
+  let a=calls*C.rate, q=C.q[i];
+  if(d==='advanced'){ const f=C.platform.find(x=>x[0]===null||calls<=x[0]); a+=f[1]; q+=f[2]; }
+  return {a,q};
+}
+// annual + quarterly totals for the current selection, or null at a sales stop
+function totals(){
+  const p=S.p; if(isSales(p)) return null;
+  let a,q;
+  if(p==='calling'){ ({a,q}=dialerPrice(S.dialer,S.vol.calling)); }
+  else { const t=PRICING[p].tiers[S.vol[p]]; a=t[1]; q=t[2]; }
+  const calls=planCalls();
+  if(p==='business'&&S.ci){ a+=ciFee(calls); q+=ciFee(calls); }
+  if(p!=='starter'&&S.dp){ a+=dpFee(calls); q+=dpFee(calls); }
+  // the % saving is the plan's own, as on the reference page; add-ons cost the same on both terms
+  const pa=a-(p==='business'&&S.ci?ciFee(calls):0)-(p!=='starter'&&S.dp?dpFee(calls):0), pq=q-(a-pa);
+  // on Dials Only the reference quotes the Basic Dialer's saving for both dialers
+  const ref=p==='calling'?dialerPrice('basic',S.vol.calling):{a:pa,q:pq};
+  return {a,q,save:Math.round(100*(1-ref.a/ref.q))};
+}
+
+function renderProd(){
+  $('prod').innerHTML=PRODUCTS.map(([id,,n])=>`<button class="chip ${S.p===id?'on':''}" data-p="${id}" aria-pressed="${S.p===id}">${n}</button>`).join('');
+  $('prod').querySelectorAll('button').forEach(b=>b.onclick=()=>{ if(S.p!==b.dataset.p){ S.ci=false; S.dp=false; } S.p=b.dataset.p; render(); });
+}
+function renderFeats(){
+  const p=S.p; let title, groups;
+  if(isSales(p)&&p!=='calling'){ title='Everything in Multi-Channel, plus'; groups=[['Enterprise',ENTERPRISE]]; }
+  else if(p==='calling'&&S.dialer==='advanced'){ title='Everything in Basic Dialer, plus'; groups=F.advanced; }
+  else { title='Everything in this plan'; groups=F[p==='calling'?'basic':p]; }
+  $('feats').innerHTML=`<h3>${title}</h3><div class="fgrid">${groups.map(([h,items])=>`<div><div class="gh">${h}</div><ul class="ok">${items.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>`
+    +(p==='business'&&!isSales(p)?`<div class="addf ${S.ci?'on':''}"><div class="gh">Power &amp; Parallel Dialer + Call Intelligence<span class="tag">${S.ci?'Added':'Add-on'}</span></div><ul class="ok">${F.ciAddon.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:'');
+}
+function sliderHtml(){
+  const p=S.p, st=stops(p), n=st.length-1, i=S.vol[p];
+  const lab = p==='calling'?'Dials per day':p==='starter'?'Contacts':'Prospects';
+  const val = p==='calling'?`${st[i]} dials/day`:isSales(p)?`${PRICING[p].salesAbove} ${PRICING[p].unit}`:`${num(PRICING[p].tiers[i][0])} ${PRICING[p].unit}`;
+  const read = p!=='starter' ? '' : (()=>{ const sales=isSales(p), c=sales?200000:PRICING.starter.tiers[i][0];
+    return `<div class="readout"><span>Monthly<br>Contacts</span><b>${num(c)}${sales?'+':''}</b><span>Monthly<br>Emails</span><b>${sales?'Custom':num(c*EMAILS_PER_CONTACT)}</b></div>`; })();
+  return `<div class="cfg"><div class="lr"><span>${lab}</span></div>
+    <div class="rng"><div class="trk"><i style="width:${i/n*100}%"></i></div>${st.slice(1,-1).map((_,j)=>`<span class="tk" style="left:${(j+1)/n*100}%"></span>`).join('')}
+      <input type="range" id="rng" min="0" max="${n}" step="1" value="${i}" aria-label="${lab}" aria-valuetext="${val}"></div>
+    <div class="ticks">${(p==='business'?[...PRICING.business.tiers.map(t=>money(S.annual?t[1]:t[2])),'Sales']:st).map((t,j)=>`<button type="button" class="${j===i?'on':''}" data-stop="${j}" tabindex="-1">${t}</button>`).join('')}</div>${read}</div>`;
+}
+function addonsHtml(){
+  const p=S.p;
+  if(isSales(p)) return '';
+  if(p==='starter') return '';
+  const calls=planCalls(), list=[];
+  if(p==='business') list.push(['ci','Dialer + Call Intelligence','Power &amp; Parallel Dialer, Battlecards, AI Notes',ciFee(calls),false]);
+  list.push(['dp','Dynamic Presence',"Local number in your prospect's area code",dpFee(calls),true]);
+  return `<div class="tbox"><div class="th">Add-ons</div><div class="atiles">${list.map(([key,name,desc,pr,isNew])=>
+    `<button class="atile ${S[key]?'on':''}" data-a="${key}" role="checkbox" aria-checked="${S[key]}"><span class="abx" aria-hidden="true">${S[key]?'✓':''}</span><span class="dn"><b>${name}${isNew?'<span class="new">NEW</span>':''}</b><small>${desc}</small></span><span class="dp">+${money(pr)}<em>/mo</em></span></button>`).join('')}</div></div>`;
+}
+function dialHtml(){
+  const i=Math.min(S.vol.calling,PRICING.calling.rungs.length-1), sales=isSales('calling');
+  const price=d=>{ if(sales) return 'Custom'; const x=dialerPrice(d,i); return `${money(S.annual?x.a:x.q)}/mo`; };
+  return `<div class="dseg" role="radiogroup" aria-label="Dialer type">${['basic','advanced'].map(d=>
+    `<button class="${S.dialer===d?'on':''}" data-t="${d}" role="radio" aria-checked="${S.dialer===d}"><b>${d==='basic'?'Basic':'Advanced'} Dialer</b><small>${price(d)}</small></button>`).join('')}</div>`;
+}
+function tagline(){
+  if(isSales(S.p)&&S.p!=='calling') return 'For teams that need custom volume';
+  return {starter:'For teams running email-only outreach',business:'For teams selling across every channel',calling:'For teams focussing on calling-only outreach'}[S.p];
+}
+const ICON={
+  users:'<path d="M5.5 7.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM1 13.5c0-2.5 2-4 4.5-4s4.5 1.5 4.5 4M10.5 2.6a2.5 2.5 0 0 1 0 4.8M12 9.7c1.8.4 3 1.8 3 3.8"/>',
+  mail:'<rect x="1.5" y="3" width="13" height="10" rx="2"/><path d="m2 4.5 6 4.5 6-4.5"/>',
+  globe:'<circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c1.8 1.8 2.7 4 2.7 6.5S9.8 12.7 8 14.5C6.2 12.7 5.3 10.5 5.3 8S6.2 3.3 8 1.5Z"/>',
+  phone:'<path d="M5.6 2.2 4 1.5 1.7 3.2c-.3 4.9 6.2 11.4 11.1 11.1l1.7-2.3-.7-1.6-2.7-1.1-1.5 1.1C7.9 9.8 6.2 8.1 5.6 6.4l1.1-1.5Z"/>',
+  hash:'<path d="M3 6h11M2 10h11M6.5 2 5 14M11 2 9.5 14"/>',
+  ai:'<path d="M8 1.5 9.4 6.6 14.5 8 9.4 9.4 8 14.5 6.6 9.4 1.5 8 6.6 6.6Z"/>'};
+const ic=n=>`<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
+// what the chosen Multi-Channel tier includes; changes with the slider
+function pillsHtml(t,plus){
+  const x=plus?'+':'', pl=(n,w)=>num(n)+x+' '+w+(n===1&&!plus?'':'s');
+  const P=[['users',`${num(t[0])}${x} prospects/month`],['mail',`${num(t[0]*EMAILS_PER_CONTACT)}${x} emails/month`],['users','Unlimited users','grn'],
+    ['mail',pl(t[6],'email ID')],['globe',pl(t[7],'domain')],['phone',`${num(t[3])}${x} dials/month`],['hash',`${num(t[5])}${x} US numbers`],['ai',`${num(t[4])}${x} AI credits`]];
+  return `<ul class="pills" aria-label="Included in this plan">${P.map(([i,l,k])=>`<li class="${k||''}">${ic(i)}${l}</li>`).join('')}</ul>`;
+}
+// what the chosen dial volume includes (Dials Only); changes with the slider
+function callPillsHtml(i,plus){
+  const C=PRICING.calling, x=plus?'+':'';
+  const P=[['phone',`${num(C.rungs[i])}${x} dials/day`],['phone',`${num(C.rungs[i]*C.days)}${x} dials/month`],['users','Unlimited users','grn'],['hash',`${C.numbers[i]}${x} US numbers`]];
+  return `<ul class="pills" aria-label="Included in this plan">${P.map(([n,l,k])=>`<li class="${k||''}">${ic(n)}${l}</li>`).join('')}</ul>`;
+}
+function renderCard(){
+  const p=S.p, c=$('card'), T=totals();
+  c.classList.toggle('adv', p==='calling' && S.dialer==='advanced');
+  // the toggle's saving follows the current plan and volume, like the reference page
+  $('b-annual').querySelector('.save').textContent = T?`Save ${T.save}%`:'';
+  const shell=(name,price,old,per,items,cta,extra='')=>`
+    <div class="ch"><div><h2>${name}</h2><div class="sub">${tagline()}</div></div>
+      <div class="pr"><div class="amt ${/^\$[\d,]+$/.test(price)?'':'txt'}">${price}</div>${old?`<div class="was"><s>${old}</s><span class="sv">Save ${T.save}%</span></div>`:''}<div class="per">${per}</div></div></div>
+    ${p==='calling'?dialHtml():''}${sliderHtml()}<ul class="list">${items.join('')}</ul>${extra}${addonsHtml()}<button class="cta">${cta}</button>`;
+  const dialName=S.dialer==='basic'?'Basic Dialer':'Advanced Dialer';
+
+  if(!T){
+    if(p==='calling'){
+      const C=PRICING.calling, top=C.rungs[C.rungs.length-1];
+      paint(c,shell(dialName,"Let's talk",'',`More than ${num(top*C.days)} dials a month`,
+        [li('Custom volume, priced per account',true)],'Contact Sales',callPillsHtml(C.rungs.length-1,true)));
+    } else {
+      const top=PRICING[p].tiers[PRICING[p].tiers.length-1];
+      if(p==='business') paint(c,shell('Enterprise',"Let's talk",'','custom pricing',[li('Custom volume, priced per account',true)],'Contact Sales',pillsHtml(top,true)));
+      else paint(c,shell('Enterprise',"Let's talk",'','custom pricing',
+        [li(`More than ${num(top[0])} ${PRICING[p].unit} a month`,true),li('Dedicated CSM'),li('SSO &amp; security review')],'Contact Sales'));
+    }
+    return;
+  }
+  const yearSave=money((T.q-T.a)*12);
+  const items=[li(S.annual?`Annual billing saves ${yearSave} a year`:`Switch to annual to save ${yearSave} a year`,true)];
+  let name, extra='';
+  if(p==='starter'){
+    name='Starter';
+    items.push(li('Unlimited users and mailboxes'),li('Automatic email warmup included'));
+  } else if(p==='business'){
+    name='Business';
+    extra=pillsHtml(PRICING.business.tiers[S.vol.business],false);
+  } else {
+    name=dialName;
+    const C=PRICING.calling, i=S.vol.calling;
+    if(S.dialer==='advanced') items.push(li('Power &amp; Parallel Dialer, Battlecards, Scorecards, AI Notes'));
+    extra=callPillsHtml(i,false);
+  }
+  paint(c,shell(name,money(S.annual?T.a:T.q),S.annual?money(T.q):'',S.annual?'per month, billed annually':'per month, billed quarterly',items,'Schedule a Demo',extra));
+}
+// While the slider is dragged, patch the card around the live <input> instead of
+// replacing it; removing a range input mid-drag ends the drag in the browser.
+let dragging=false;
+function paint(c,html){
+  const old=c.querySelector('.cfg'), inp=old&&old.querySelector('input');
+  if(!dragging||!inp){ c.innerHTML=html; return; }
+  const t=document.createElement('div'); t.innerHTML=html;
+  const nw=t.querySelector('.cfg'), nInp=nw.querySelector('input'), rOld=inp.parentNode, rNew=nInp.parentNode;
+  const kids=[...t.childNodes], k=kids.indexOf(nw);
+  [...c.childNodes].forEach(n=>{ if(n!==old) n.remove(); });
+  old.before(...kids.slice(0,k)); old.after(...kids.slice(k+1));
+  [...old.childNodes].forEach(n=>{ if(n!==rOld) n.remove(); });
+  const nk=[...nw.childNodes], ri=nk.indexOf(rNew);
+  rOld.before(...nk.slice(0,ri)); rOld.after(...nk.slice(ri+1));
+  [...rOld.childNodes].forEach(n=>{ if(n!==inp) n.remove(); });
+  [...rNew.childNodes].forEach(n=>{ if(n!==nInp) rOld.insertBefore(n,inp); });
+  inp.setAttribute('aria-valuetext',nInp.getAttribute('aria-valuetext'));
+}
+let faqOpen=0, faqPlan=null;
+function renderFAQ(){
+  if(faqPlan!==S.p){ faqPlan=S.p; faqOpen=0; }
+  $('faq').innerHTML=FAQS[S.p].map(([q,a],i)=>`<div class="fq ${i===faqOpen?'open':''}">
+    <button class="fqh" data-q="${i}" aria-expanded="${i===faqOpen}"><span>${q}</span><i class="fqi" aria-hidden="true"></i></button>
+    <div class="fqa"><p>${a}</p></div></div>`).join('');
+  $('faq').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{ const i=+b.dataset.q; faqOpen=faqOpen===i?-1:i; renderFAQ(); });
+}
+function render(){
+  renderProd(); renderCard(); renderFeats(); renderFAQ();
+  const c=$('card');
+  c.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{S.dialer=b.dataset.t;render();});
+  c.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{S[b.dataset.a]=!S[b.dataset.a];render();});
+  c.querySelectorAll('[data-stop]').forEach(b=>b.onclick=()=>{S.vol[S.p]=+b.dataset.stop;render();});
+  const r=$('rng'); r.oninput=()=>{ if(+r.value===S.vol[S.p]) return; S.vol[S.p]=+r.value; dragging=true; render(); dragging=false; };
+}
+function setBill(a){S.annual=a;$('b-annual').classList.toggle('on',a);$('b-quarter').classList.toggle('on',!a);render();}
+$('b-annual').onclick=()=>setBill(true);
+$('b-quarter').onclick=()=>setBill(false);
+render();
+</script>
+</body>
+</html>
