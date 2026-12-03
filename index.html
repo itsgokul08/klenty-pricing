@@ -210,9 +210,19 @@
   .fqi::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .25s,opacity .25s}
   .fq.open .fqi::after{transform:translate(-50%,-50%) rotate(180deg);opacity:0}
   .fqa{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s ease-out}
-  .fqa p{overflow:hidden;margin:0;max-width:698px;font-size:14px;line-height:21px;color:#3d3c7d}
+  .fqt{overflow:hidden;max-width:698px;font-size:14px;line-height:21px;color:#3d3c7d}
+  .fqt p{margin:0}
+  .fqt .note{margin-top:12px;color:#6d6c8c;font-size:13px}
+  .ctab{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin-top:12px}
+  .ctab table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px;line-height:18px}
+  .ctab th:first-child,.ctab td:first-child{width:50%}
+  .ctab th:nth-child(2),.ctab td:nth-child(2){width:22%}
+  .ctab th{text-align:left;font-weight:600;color:#232352;padding:6px 8px;border-bottom:1px solid #dcdbea;background:#f7f6fd}
+  .ctab td{padding:6px 8px;border-bottom:1px solid #eeedf2;color:#3d3c7d}
+  .ctab th:nth-child(n+2),.ctab td:nth-child(n+2){text-align:right;white-space:nowrap}
+  .ctab td:last-child{font-weight:600;color:#232352}
   .fq.open .fqa{grid-template-rows:1fr}
-  .fq.open .fqa p{padding-bottom:20px}
+  .fq.open .fqt{padding-bottom:20px}
 
   @media (max-width:1080px){
     .nav .links,.nav .login{display:none}
@@ -262,6 +272,8 @@
     .new{margin-left:0}
     #faq{max-width:calc(100% - 32px);margin-top:64px;padding-bottom:72px}
     .fqh{font-size:15px;line-height:22px}
+    .ctab{grid-template-columns:1fr}
+    .ctab table+table thead{display:none}
   }
   @media (max-width:370px){
     .chips{gap:6px}
@@ -359,6 +371,13 @@ const F = {
   ],
 };
 const ENTERPRISE=[&#x27;Custom contact &amp; email volume&#x27;,&#x27;Custom dial limits&#x27;,&#x27;Dedicated CSM&#x27;,&#x27;SSO &amp; security review&#x27;,&#x27;Custom integrations&#x27;,&#x27;SLA &amp; uptime guarantees&#x27;];
+// dial credits used per dial, by destination country (from kl-pricing.netlify.app, Calling → Credits by country)
+const CREDITS=[[&#x27;United States, Canada&#x27;,&#x27;+1&#x27;,1],[&#x27;Mexico&#x27;,&#x27;+52&#x27;,1],[&#x27;United Kingdom&#x27;,&#x27;+44&#x27;,2],[&#x27;Singapore&#x27;,&#x27;+65&#x27;,2],[&#x27;France&#x27;,&#x27;+33&#x27;,2],
+  [&#x27;Italy&#x27;,&#x27;+39&#x27;,3],[&#x27;Romania&#x27;,&#x27;+40&#x27;,3],[&#x27;Germany&#x27;,&#x27;+49&#x27;,3],[&#x27;Denmark&#x27;,&#x27;+45&#x27;,3],[&#x27;Austria&#x27;,&#x27;+43&#x27;,3],[&#x27;Sweden&#x27;,&#x27;+46&#x27;,3],[&#x27;Spain&#x27;,&#x27;+34&#x27;,3],
+  [&#x27;Australia&#x27;,&#x27;+61&#x27;,4],[&#x27;Norway&#x27;,&#x27;+47&#x27;,4],[&#x27;Czechia&#x27;,&#x27;+420&#x27;,5],[&#x27;Ireland&#x27;,&#x27;+353&#x27;,5],[&#x27;Netherlands&#x27;,&#x27;+31&#x27;,5],[&#x27;Poland&#x27;,&#x27;+48&#x27;,6],
+  [&#x27;Belgium&#x27;,&#x27;+32&#x27;,6],[&#x27;Finland&#x27;,&#x27;+358&#x27;,7],[&#x27;Switzerland&#x27;,&#x27;+41&#x27;,7],[&#x27;Greece&#x27;,&#x27;+30&#x27;,9],[&#x27;United Arab Emirates&#x27;,&#x27;+971&#x27;,11],[&#x27;Saudi Arabia&#x27;,&#x27;+966&#x27;,13]];
+const creditsTable=()=&gt;{ const half=Math.ceil(CREDITS.length/2), t=rows=&gt;`&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Country&lt;/th&gt;&lt;th&gt;Dial code&lt;/th&gt;&lt;th&gt;Credits/dial&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;${rows.map(([c,d,n])=&gt;`&lt;tr&gt;&lt;td&gt;${c}&lt;/td&gt;&lt;td&gt;${d}&lt;/td&gt;&lt;td&gt;${n}&lt;/td&gt;&lt;/tr&gt;`).join(&#x27;&#x27;)}&lt;/tbody&gt;&lt;/table&gt;`;
+  return `&lt;p&gt;Each dial to the US or Canada uses 1 credit. Other countries use more credits per dial:&lt;/p&gt;&lt;div class=&quot;ctab&quot;&gt;${t(CREDITS.slice(0,half))}${t(CREDITS.slice(half))}&lt;/div&gt;&lt;p class=&quot;note&quot;&gt;Countries not listed are quoted per account. India is priced per user, not on dial credits.&lt;/p&gt;`; };
 const FAQS={
   starter:[
     [&#x27;How many emails can I send?&#x27;,&#x27;Email volume is tied to your contact tier. Pick from 15K, 25K, 50K, 100K, or 200K contacts — each contact can receive up to 5 emails. So a 15K plan gives you up to 75K emails, a 50K plan up to 250K emails, and so on.&#x27;],
@@ -378,6 +397,7 @@ const FAQS={
   ],
   calling:[
     [&#x27;What if my team needs more dials?&#x27;,&#x27;Upgrade your tier anytime — from 250 to 1,500 dials/day. Need more than 1,500? Talk to Sales for Enterprise volume.&#x27;],
+    [&#x27;How many dial credits does each country use?&#x27;,creditsTable()],
     [&#x27;Are phone numbers included?&#x27;,&#x27;Yes. Basic includes 5 US numbers. Dynamic Presence ($200/mo add-on) lets you call from local area codes.&#x27;],
     [&#x27;Can we bring our own numbers to Klenty?&#x27;,&#x27;Yes. You can bring your existing phone numbers into Klenty. Also, the Basic plan comes with 5 US numbers that we provide for you to use.&#x27;],
     [&#x27;Can I add calling to Multi-Channel instead?&#x27;,&#x27;Yes. The Power &amp;amp; Parallel Dialer ($100/mo) can be added as an add-on to any Multi-Channel plan.&#x27;],
@@ -553,7 +573,7 @@ function renderFAQ(){
   if(faqPlan!==S.p){ faqPlan=S.p; faqOpen=0; }
   $(&#x27;faq&#x27;).innerHTML=FAQS[S.p].map(([q,a],i)=&gt;`&lt;div class=&quot;fq ${i===faqOpen?&#x27;open&#x27;:&#x27;&#x27;}&quot;&gt;
     &lt;button class=&quot;fqh&quot; data-q=&quot;${i}&quot; aria-expanded=&quot;${i===faqOpen}&quot;&gt;&lt;span&gt;${q}&lt;/span&gt;&lt;i class=&quot;fqi&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;/button&gt;
-    &lt;div class=&quot;fqa&quot;&gt;&lt;p&gt;${a}&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;`).join(&#x27;&#x27;);
+    &lt;div class=&quot;fqa&quot;&gt;&lt;div class=&quot;fqt&quot;&gt;${/^&lt;(p|div)/.test(a)?a:`&lt;p&gt;${a}&lt;/p&gt;`}&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;`).join(&#x27;&#x27;);
   $(&#x27;faq&#x27;).querySelectorAll(&#x27;[data-q]&#x27;).forEach(b=&gt;b.onclick=()=&gt;{ const i=+b.dataset.q; faqOpen=faqOpen===i?-1:i; renderFAQ(); });
 }
 function render(){
@@ -736,9 +756,19 @@ render();
   .fqi::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .25s,opacity .25s}
   .fq.open .fqi::after{transform:translate(-50%,-50%) rotate(180deg);opacity:0}
   .fqa{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s ease-out}
-  .fqa p{overflow:hidden;margin:0;max-width:698px;font-size:14px;line-height:21px;color:#3d3c7d}
+  .fqt{overflow:hidden;max-width:698px;font-size:14px;line-height:21px;color:#3d3c7d}
+  .fqt p{margin:0}
+  .fqt .note{margin-top:12px;color:#6d6c8c;font-size:13px}
+  .ctab{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin-top:12px}
+  .ctab table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px;line-height:18px}
+  .ctab th:first-child,.ctab td:first-child{width:50%}
+  .ctab th:nth-child(2),.ctab td:nth-child(2){width:22%}
+  .ctab th{text-align:left;font-weight:600;color:#232352;padding:6px 8px;border-bottom:1px solid #dcdbea;background:#f7f6fd}
+  .ctab td{padding:6px 8px;border-bottom:1px solid #eeedf2;color:#3d3c7d}
+  .ctab th:nth-child(n+2),.ctab td:nth-child(n+2){text-align:right;white-space:nowrap}
+  .ctab td:last-child{font-weight:600;color:#232352}
   .fq.open .fqa{grid-template-rows:1fr}
-  .fq.open .fqa p{padding-bottom:20px}
+  .fq.open .fqt{padding-bottom:20px}
 
   @media (max-width:1080px){
     .nav .links,.nav .login{display:none}
@@ -788,6 +818,8 @@ render();
     .new{margin-left:0}
     #faq{max-width:calc(100% - 32px);margin-top:64px;padding-bottom:72px}
     .fqh{font-size:15px;line-height:22px}
+    .ctab{grid-template-columns:1fr}
+    .ctab table+table thead{display:none}
   }
   @media (max-width:370px){
     .chips{gap:6px}
@@ -947,6 +979,13 @@ const F = {
   ],
 };
 const ENTERPRISE=[&#x27;Custom contact &amp; email volume&#x27;,&#x27;Custom dial limits&#x27;,&#x27;Dedicated CSM&#x27;,&#x27;SSO &amp; security review&#x27;,&#x27;Custom integrations&#x27;,&#x27;SLA &amp; uptime guarantees&#x27;];
+// dial credits used per dial, by destination country (from kl-pricing.netlify.app, Calling → Credits by country)
+const CREDITS=[[&#x27;United States, Canada&#x27;,&#x27;+1&#x27;,1],[&#x27;Mexico&#x27;,&#x27;+52&#x27;,1],[&#x27;United Kingdom&#x27;,&#x27;+44&#x27;,2],[&#x27;Singapore&#x27;,&#x27;+65&#x27;,2],[&#x27;France&#x27;,&#x27;+33&#x27;,2],
+  [&#x27;Italy&#x27;,&#x27;+39&#x27;,3],[&#x27;Romania&#x27;,&#x27;+40&#x27;,3],[&#x27;Germany&#x27;,&#x27;+49&#x27;,3],[&#x27;Denmark&#x27;,&#x27;+45&#x27;,3],[&#x27;Austria&#x27;,&#x27;+43&#x27;,3],[&#x27;Sweden&#x27;,&#x27;+46&#x27;,3],[&#x27;Spain&#x27;,&#x27;+34&#x27;,3],
+  [&#x27;Australia&#x27;,&#x27;+61&#x27;,4],[&#x27;Norway&#x27;,&#x27;+47&#x27;,4],[&#x27;Czechia&#x27;,&#x27;+420&#x27;,5],[&#x27;Ireland&#x27;,&#x27;+353&#x27;,5],[&#x27;Netherlands&#x27;,&#x27;+31&#x27;,5],[&#x27;Poland&#x27;,&#x27;+48&#x27;,6],
+  [&#x27;Belgium&#x27;,&#x27;+32&#x27;,6],[&#x27;Finland&#x27;,&#x27;+358&#x27;,7],[&#x27;Switzerland&#x27;,&#x27;+41&#x27;,7],[&#x27;Greece&#x27;,&#x27;+30&#x27;,9],[&#x27;United Arab Emirates&#x27;,&#x27;+971&#x27;,11],[&#x27;Saudi Arabia&#x27;,&#x27;+966&#x27;,13]];
+const creditsTable=()=&gt;{ const half=Math.ceil(CREDITS.length/2), t=rows=&gt;`&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Country&lt;/th&gt;&lt;th&gt;Dial code&lt;/th&gt;&lt;th&gt;Credits/dial&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;${rows.map(([c,d,n])=&gt;`&lt;tr&gt;&lt;td&gt;${c}&lt;/td&gt;&lt;td&gt;${d}&lt;/td&gt;&lt;td&gt;${n}&lt;/td&gt;&lt;/tr&gt;`).join(&#x27;&#x27;)}&lt;/tbody&gt;&lt;/table&gt;`;
+  return `&lt;p&gt;Each dial to the US or Canada uses 1 credit. Other countries use more credits per dial:&lt;/p&gt;&lt;div class=&quot;ctab&quot;&gt;${t(CREDITS.slice(0,half))}${t(CREDITS.slice(half))}&lt;/div&gt;&lt;p class=&quot;note&quot;&gt;Countries not listed are quoted per account. India is priced per user, not on dial credits.&lt;/p&gt;`; };
 const FAQS={
   starter:[
     [&#x27;How many emails can I send?&#x27;,&#x27;Email volume is tied to your contact tier. Pick from 15K, 25K, 50K, 100K, or 200K contacts — each contact can receive up to 5 emails. So a 15K plan gives you up to 75K emails, a 50K plan up to 250K emails, and so on.&#x27;],
@@ -966,6 +1005,7 @@ const FAQS={
   ],
   calling:[
     [&#x27;What if my team needs more dials?&#x27;,&#x27;Upgrade your tier anytime — from 250 to 1,500 dials/day. Need more than 1,500? Talk to Sales for Enterprise volume.&#x27;],
+    [&#x27;How many dial credits does each country use?&#x27;,creditsTable()],
     [&#x27;Are phone numbers included?&#x27;,&#x27;Yes. Basic includes 5 US numbers. Dynamic Presence ($200/mo add-on) lets you call from local area codes.&#x27;],
     [&#x27;Can we bring our own numbers to Klenty?&#x27;,&#x27;Yes. You can bring your existing phone numbers into Klenty. Also, the Basic plan comes with 5 US numbers that we provide for you to use.&#x27;],
     [&#x27;Can I add calling to Multi-Channel instead?&#x27;,&#x27;Yes. The Power &amp;amp; Parallel Dialer ($100/mo) can be added as an add-on to any Multi-Channel plan.&#x27;],
@@ -1141,7 +1181,7 @@ function renderFAQ(){
   if(faqPlan!==S.p){ faqPlan=S.p; faqOpen=0; }
   $(&#x27;faq&#x27;).innerHTML=FAQS[S.p].map(([q,a],i)=&gt;`&lt;div class=&quot;fq ${i===faqOpen?&#x27;open&#x27;:&#x27;&#x27;}&quot;&gt;
     &lt;button class=&quot;fqh&quot; data-q=&quot;${i}&quot; aria-expanded=&quot;${i===faqOpen}&quot;&gt;&lt;span&gt;${q}&lt;/span&gt;&lt;i class=&quot;fqi&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;/button&gt;
-    &lt;div class=&quot;fqa&quot;&gt;&lt;p&gt;${a}&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;`).join(&#x27;&#x27;);
+    &lt;div class=&quot;fqa&quot;&gt;&lt;div class=&quot;fqt&quot;&gt;${/^&lt;(p|div)/.test(a)?a:`&lt;p&gt;${a}&lt;/p&gt;`}&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;`).join(&#x27;&#x27;);
   $(&#x27;faq&#x27;).querySelectorAll(&#x27;[data-q]&#x27;).forEach(b=&gt;b.onclick=()=&gt;{ const i=+b.dataset.q; faqOpen=faqOpen===i?-1:i; renderFAQ(); });
 }
 function render(){

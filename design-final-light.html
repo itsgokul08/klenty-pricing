@@ -157,9 +157,19 @@
   .fqi::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .25s,opacity .25s}
   .fq.open .fqi::after{transform:translate(-50%,-50%) rotate(180deg);opacity:0}
   .fqa{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s ease-out}
-  .fqa p{overflow:hidden;margin:0;max-width:698px;font-size:14px;line-height:21px;color:#3d3c7d}
+  .fqt{overflow:hidden;max-width:698px;font-size:14px;line-height:21px;color:#3d3c7d}
+  .fqt p{margin:0}
+  .fqt .note{margin-top:12px;color:#6d6c8c;font-size:13px}
+  .ctab{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin-top:12px}
+  .ctab table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px;line-height:18px}
+  .ctab th:first-child,.ctab td:first-child{width:50%}
+  .ctab th:nth-child(2),.ctab td:nth-child(2){width:22%}
+  .ctab th{text-align:left;font-weight:600;color:#232352;padding:6px 8px;border-bottom:1px solid #dcdbea;background:#f7f6fd}
+  .ctab td{padding:6px 8px;border-bottom:1px solid #eeedf2;color:#3d3c7d}
+  .ctab th:nth-child(n+2),.ctab td:nth-child(n+2){text-align:right;white-space:nowrap}
+  .ctab td:last-child{font-weight:600;color:#232352}
   .fq.open .fqa{grid-template-rows:1fr}
-  .fq.open .fqa p{padding-bottom:20px}
+  .fq.open .fqt{padding-bottom:20px}
 
   @media (max-width:1080px){
     .nav .links,.nav .login{display:none}
@@ -209,6 +219,8 @@
     .new{margin-left:0}
     #faq{max-width:calc(100% - 32px);margin-top:64px;padding-bottom:72px}
     .fqh{font-size:15px;line-height:22px}
+    .ctab{grid-template-columns:1fr}
+    .ctab table+table thead{display:none}
   }
   @media (max-width:370px){
     .chips{gap:6px}
@@ -368,6 +380,13 @@ const F = {
   ],
 };
 const ENTERPRISE=['Custom contact & email volume','Custom dial limits','Dedicated CSM','SSO & security review','Custom integrations','SLA & uptime guarantees'];
+// dial credits used per dial, by destination country (from kl-pricing.netlify.app, Calling → Credits by country)
+const CREDITS=[['United States, Canada','+1',1],['Mexico','+52',1],['United Kingdom','+44',2],['Singapore','+65',2],['France','+33',2],
+  ['Italy','+39',3],['Romania','+40',3],['Germany','+49',3],['Denmark','+45',3],['Austria','+43',3],['Sweden','+46',3],['Spain','+34',3],
+  ['Australia','+61',4],['Norway','+47',4],['Czechia','+420',5],['Ireland','+353',5],['Netherlands','+31',5],['Poland','+48',6],
+  ['Belgium','+32',6],['Finland','+358',7],['Switzerland','+41',7],['Greece','+30',9],['United Arab Emirates','+971',11],['Saudi Arabia','+966',13]];
+const creditsTable=()=>{ const half=Math.ceil(CREDITS.length/2), t=rows=>`<table><thead><tr><th>Country</th><th>Dial code</th><th>Credits/dial</th></tr></thead><tbody>${rows.map(([c,d,n])=>`<tr><td>${c}</td><td>${d}</td><td>${n}</td></tr>`).join('')}</tbody></table>`;
+  return `<p>Each dial to the US or Canada uses 1 credit. Other countries use more credits per dial:</p><div class="ctab">${t(CREDITS.slice(0,half))}${t(CREDITS.slice(half))}</div><p class="note">Countries not listed are quoted per account. India is priced per user, not on dial credits.</p>`; };
 const FAQS={
   starter:[
     ['How many emails can I send?','Email volume is tied to your contact tier. Pick from 15K, 25K, 50K, 100K, or 200K contacts — each contact can receive up to 5 emails. So a 15K plan gives you up to 75K emails, a 50K plan up to 250K emails, and so on.'],
@@ -387,6 +406,7 @@ const FAQS={
   ],
   calling:[
     ['What if my team needs more dials?','Upgrade your tier anytime — from 250 to 1,500 dials/day. Need more than 1,500? Talk to Sales for Enterprise volume.'],
+    ['How many dial credits does each country use?',creditsTable()],
     ['Are phone numbers included?','Yes. Basic includes 5 US numbers. Dynamic Presence ($200/mo add-on) lets you call from local area codes.'],
     ['Can we bring our own numbers to Klenty?','Yes. You can bring your existing phone numbers into Klenty. Also, the Basic plan comes with 5 US numbers that we provide for you to use.'],
     ['Can I add calling to Multi-Channel instead?','Yes. The Power &amp; Parallel Dialer ($100/mo) can be added as an add-on to any Multi-Channel plan.'],
@@ -562,7 +582,7 @@ function renderFAQ(){
   if(faqPlan!==S.p){ faqPlan=S.p; faqOpen=0; }
   $('faq').innerHTML=FAQS[S.p].map(([q,a],i)=>`<div class="fq ${i===faqOpen?'open':''}">
     <button class="fqh" data-q="${i}" aria-expanded="${i===faqOpen}"><span>${q}</span><i class="fqi" aria-hidden="true"></i></button>
-    <div class="fqa"><p>${a}</p></div></div>`).join('');
+    <div class="fqa"><div class="fqt">${/^<(p|div)/.test(a)?a:`<p>${a}</p>`}</div></div></div>`).join('');
   $('faq').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{ const i=+b.dataset.q; faqOpen=faqOpen===i?-1:i; renderFAQ(); });
 }
 function render(){
