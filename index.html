@@ -184,6 +184,7 @@
   .pills li svg{flex:none;opacity:.85}
   .pills li.grn{background:rgba(14,181,78,.4);border-color:rgba(110,231,160,.55);color:#e3ffee}
   .list{list-style:none;margin:0;padding:20px 0;display:flex;flex-direction:column;gap:10px}
+  .list:empty{padding:0}
   .list li{display:flex;gap:12px;font-size:12px;line-height:19px;padding-top:2px}
   .list li::before{content:&quot;✓&quot;;flex:none;width:20px;height:20px;margin-top:-1px;border:1px solid rgba(255,255,255,.7);border-radius:50%;display:grid;place-items:center;font-size:10px;line-height:14px}
   .list li.info::before{content:&quot;i&quot;}
@@ -485,7 +486,7 @@ function renderCard(){
   $(&#x27;b-annual&#x27;).querySelector(&#x27;.save&#x27;).textContent = T?`Save ${T.save}%`:&#x27;&#x27;;
   const shell=(name,price,old,per,items,cta,extra=&#x27;&#x27;)=&gt;`
     &lt;div class=&quot;ch&quot;&gt;&lt;div&gt;&lt;h2&gt;${name}&lt;/h2&gt;&lt;div class=&quot;sub&quot;&gt;${tagline()}&lt;/div&gt;&lt;/div&gt;
-      &lt;div class=&quot;pr&quot;&gt;&lt;div class=&quot;amt ${/^\$[\d,]+$/.test(price)?&#x27;&#x27;:&#x27;txt&#x27;}&quot;&gt;${price}&lt;/div&gt;${old?`&lt;div class=&quot;was&quot;&gt;&lt;s&gt;${old}&lt;/s&gt;&lt;span class=&quot;sv&quot;&gt;Save ${T.save}%&lt;/span&gt;&lt;/div&gt;`:&#x27;&#x27;}&lt;div class=&quot;per&quot;&gt;${per}&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;pr&quot;&gt;&lt;div class=&quot;amt ${/^\$[\d,]+$/.test(price)?&#x27;&#x27;:&#x27;txt&#x27;}&quot;&gt;${price}&lt;/div&gt;${old?`&lt;div class=&quot;was&quot;&gt;&lt;s&gt;${old}&lt;/s&gt;&lt;span class=&quot;sv&quot;&gt;Save ${money((T.q-T.a)*12)}&lt;/span&gt;&lt;/div&gt;`:&#x27;&#x27;}&lt;div class=&quot;per&quot;&gt;${per}&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
     ${p===&#x27;calling&#x27;?dialHtml():&#x27;&#x27;}${sliderHtml()}&lt;ul class=&quot;list&quot;&gt;${items.join(&#x27;&#x27;)}&lt;/ul&gt;${extra}${addonsHtml()}&lt;button class=&quot;cta&quot;&gt;${cta}&lt;/button&gt;`;
   const dialName=S.dialer===&#x27;basic&#x27;?&#x27;Basic Dialer&#x27;:&#x27;Advanced Dialer&#x27;;
 
@@ -502,8 +503,8 @@ function renderCard(){
     }
     return;
   }
-  const yearSave=money((T.q-T.a)*12);
-  const items=[li(S.annual?`Annual billing saves ${yearSave} a year`:`Switch to annual to save ${yearSave} a year`,true)];
+  // the yearly $ saving is shown in the badge beside the struck-out price
+  const items=[];
   let name, extra=&#x27;&#x27;;
   if(p===&#x27;starter&#x27;){
     name=&#x27;Starter&#x27;;
@@ -697,6 +698,7 @@ render();
   .pills li svg{flex:none;opacity:.85}
   .pills li.grn{background:rgba(14,181,78,.4);border-color:rgba(110,231,160,.55);color:#e3ffee}
   .list{list-style:none;margin:0;padding:20px 0;display:flex;flex-direction:column;gap:10px}
+  .list:empty{padding:0}
   .list li{display:flex;gap:12px;font-size:12px;line-height:19px;padding-top:2px}
   .list li::before{content:&quot;✓&quot;;flex:none;width:20px;height:20px;margin-top:-1px;border:1px solid rgba(255,255,255,.7);border-radius:50%;display:grid;place-items:center;font-size:10px;line-height:14px}
   .list li.info::before{content:&quot;i&quot;}
@@ -1060,7 +1062,7 @@ function renderCard(){
   $(&#x27;b-annual&#x27;).querySelector(&#x27;.save&#x27;).textContent = T?`Save ${T.save}%`:&#x27;&#x27;;
   const shell=(name,price,old,per,items,cta,extra=&#x27;&#x27;)=&gt;`
     &lt;div class=&quot;ch&quot;&gt;&lt;div&gt;&lt;h2&gt;${name}&lt;/h2&gt;&lt;div class=&quot;sub&quot;&gt;${tagline()}&lt;/div&gt;&lt;/div&gt;
-      &lt;div class=&quot;pr&quot;&gt;&lt;div class=&quot;amt ${/^\$[\d,]+$/.test(price)?&#x27;&#x27;:&#x27;txt&#x27;}&quot;&gt;${price}&lt;/div&gt;${old?`&lt;div class=&quot;was&quot;&gt;&lt;s&gt;${old}&lt;/s&gt;&lt;span class=&quot;sv&quot;&gt;Save ${T.save}%&lt;/span&gt;&lt;/div&gt;`:&#x27;&#x27;}&lt;div class=&quot;per&quot;&gt;${per}&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;pr&quot;&gt;&lt;div class=&quot;amt ${/^\$[\d,]+$/.test(price)?&#x27;&#x27;:&#x27;txt&#x27;}&quot;&gt;${price}&lt;/div&gt;${old?`&lt;div class=&quot;was&quot;&gt;&lt;s&gt;${old}&lt;/s&gt;&lt;span class=&quot;sv&quot;&gt;Save ${money((T.q-T.a)*12)}&lt;/span&gt;&lt;/div&gt;`:&#x27;&#x27;}&lt;div class=&quot;per&quot;&gt;${per}&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
     ${p===&#x27;calling&#x27;?dialHtml():&#x27;&#x27;}${sliderHtml()}&lt;ul class=&quot;list&quot;&gt;${items.join(&#x27;&#x27;)}&lt;/ul&gt;${extra}${addonsHtml()}&lt;button class=&quot;cta&quot;&gt;${cta}&lt;/button&gt;`;
   const dialName=S.dialer===&#x27;basic&#x27;?&#x27;Basic Dialer&#x27;:&#x27;Advanced Dialer&#x27;;
 
@@ -1077,8 +1079,8 @@ function renderCard(){
     }
     return;
   }
-  const yearSave=money((T.q-T.a)*12);
-  const items=[li(S.annual?`Annual billing saves ${yearSave} a year`:`Switch to annual to save ${yearSave} a year`,true)];
+  // the yearly $ saving is shown in the badge beside the struck-out price
+  const items=[];
   let name, extra=&#x27;&#x27;;
   if(p===&#x27;starter&#x27;){
     name=&#x27;Starter&#x27;;

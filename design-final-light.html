@@ -131,6 +131,7 @@
   .pills li svg{flex:none;opacity:.85}
   .pills li.grn{background:rgba(14,181,78,.4);border-color:rgba(110,231,160,.55);color:#e3ffee}
   .list{list-style:none;margin:0;padding:20px 0;display:flex;flex-direction:column;gap:10px}
+  .list:empty{padding:0}
   .list li{display:flex;gap:12px;font-size:12px;line-height:19px;padding-top:2px}
   .list li::before{content:"✓";flex:none;width:20px;height:20px;margin-top:-1px;border:1px solid rgba(255,255,255,.7);border-radius:50%;display:grid;place-items:center;font-size:10px;line-height:14px}
   .list li.info::before{content:"i"}
@@ -494,7 +495,7 @@ function renderCard(){
   $('b-annual').querySelector('.save').textContent = T?`Save ${T.save}%`:'';
   const shell=(name,price,old,per,items,cta,extra='')=>`
     <div class="ch"><div><h2>${name}</h2><div class="sub">${tagline()}</div></div>
-      <div class="pr"><div class="amt ${/^\$[\d,]+$/.test(price)?'':'txt'}">${price}</div>${old?`<div class="was"><s>${old}</s><span class="sv">Save ${T.save}%</span></div>`:''}<div class="per">${per}</div></div></div>
+      <div class="pr"><div class="amt ${/^\$[\d,]+$/.test(price)?'':'txt'}">${price}</div>${old?`<div class="was"><s>${old}</s><span class="sv">Save ${money((T.q-T.a)*12)}</span></div>`:''}<div class="per">${per}</div></div></div>
     ${p==='calling'?dialHtml():''}${sliderHtml()}<ul class="list">${items.join('')}</ul>${extra}${addonsHtml()}<button class="cta">${cta}</button>`;
   const dialName=S.dialer==='basic'?'Basic Dialer':'Advanced Dialer';
 
@@ -511,8 +512,8 @@ function renderCard(){
     }
     return;
   }
-  const yearSave=money((T.q-T.a)*12);
-  const items=[li(S.annual?`Annual billing saves ${yearSave} a year`:`Switch to annual to save ${yearSave} a year`,true)];
+  // the yearly $ saving is shown in the badge beside the struck-out price
+  const items=[];
   let name, extra='';
   if(p==='starter'){
     name='Starter';
