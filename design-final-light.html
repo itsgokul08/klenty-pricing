@@ -133,6 +133,7 @@
 
   .pills{list-style:none;margin:-6px 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:8px 6px}
   .pills li{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.28);font-size:12.5px;line-height:20px;font-weight:600;white-space:nowrap;box-shadow:0 1px 6px rgba(10,4,60,.13),inset 0 1px 0 rgba(255,255,255,.1)}
+  .cfg .pills.rd{margin:16px 0 0}
   .pills li svg{flex:none;opacity:1;width:15px;height:15px;stroke-width:1.6}
   .pills li.grn{background:rgba(23,167,90,.85);border-color:rgba(95,227,154,.75);color:#fff}
   .list{list-style:none;margin:0;padding:20px 0;display:flex;flex-direction:column;gap:10px}
@@ -446,7 +447,8 @@ function sliderHtml(){
   const lab = p==='calling'?'Dials per day':p==='starter'?'Contacts':'Prospects';
   const val = p==='calling'?`${st[i]} dials/day`:isSales(p)?`${PRICING[p].salesAbove} ${PRICING[p].unit}`:`${num(PRICING[p].tiers[i][0])} ${PRICING[p].unit}`;
   const read = p!=='starter' ? '' : (()=>{ const sales=isSales(p), c=sales?200000:PRICING.starter.tiers[i][0];
-    return `<div class="readout"><span>Monthly<br>Contacts</span><b>${num(c)}${sales?'+':''}</b><span>Monthly<br>Emails</span><b>${sales?'Custom':num(c*EMAILS_PER_CONTACT)}</b></div>`; })();
+    // monthly contacts and emails for the chosen tier, in the same pill style as the other plans
+    return `<ul class="pills rd" aria-label="Included in this plan"><li>${ic('users')}${num(c)}${sales?'+':''} contacts</li><li>${ic('mail')}${sales?'Custom email volume':num(c*EMAILS_PER_CONTACT)+' emails'}</li></ul>`; })();
   return `<div class="cfg"><div class="lr"><span>${lab}</span></div>
     <div class="rng"><div class="trk"><i style="width:${i/n*100}%"></i></div>${st.slice(1,-1).map((_,j)=>`<span class="tk" style="left:${(j+1)/n*100}%"></span>`).join('')}
       <input type="range" id="rng" min="0" max="${n}" step="1" value="${i}" aria-label="${lab}" aria-valuetext="${val}"></div>
