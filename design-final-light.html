@@ -108,7 +108,7 @@
   .tbox{padding:0 0 22px}
   .th{font-size:11.5px;line-height:17px;font-weight:600;letter-spacing:.9px;text-transform:uppercase;opacity:.85;margin-bottom:6px}
   .atiles{display:flex;flex-direction:column;gap:8px}
-  .atile{display:flex;align-items:center;gap:14px;min-height:62px;width:100%;text-align:left;color:#fff;padding:10px 12px 10px 16px;border-radius:12px;background:rgba(12,6,70,.18);border:1px solid rgba(255,255,255,.2)}
+  .atile{display:flex;align-items:center;gap:14px;min-height:54px;width:100%;text-align:left;color:#fff;padding:10px 12px 10px 16px;border-radius:12px;background:rgba(12,6,70,.18);border:1px solid rgba(255,255,255,.2)}
   .atile.on{background:rgba(12,6,70,.28);border-color:rgba(255,255,255,.35)}
   .atile:focus-visible{outline:2px solid #fff;outline-offset:2px}
   .abx{width:22px;height:22px;flex:none;border-radius:6px;border:1px solid rgba(255,255,255,.6);display:grid;place-items:center;font-size:13px;font-weight:600;line-height:1}
@@ -117,6 +117,11 @@
   .dn{flex:1;display:flex;flex-direction:column;gap:1px;min-width:0}
   .dn b{font-size:14px;line-height:21px;font-weight:500;display:flex;align-items:center}
   .dn small{font-size:12px;line-height:18px;opacity:.72;white-space:nowrap}
+  .tip{position:relative;flex:none;display:inline-grid;place-items:center;width:16px;height:16px;margin-left:8px;border-radius:50%;border:1px solid currentColor;font-size:10px;line-height:1;font-weight:600;opacity:.8;cursor:help}
+  .tip:hover{opacity:1}
+  .tipb{position:absolute;bottom:calc(100% + 9px);left:50%;transform:translateX(-50%);width:max-content;max-width:min(300px,80vw);padding:7px 10px;border-radius:8px;background:#120155;color:#fff;font-size:12px;line-height:17px;font-weight:400;text-align:center;white-space:normal;box-shadow:0 6px 18px rgba(10,4,60,.3);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s,visibility .15s;z-index:5}
+  .tipb::after{content:"";position:absolute;top:100%;left:50%;margin-left:-5px;border:5px solid transparent;border-top-color:#120155}
+  .tip:hover .tipb,.tip.show .tipb,.atile:focus-visible .tipb{opacity:1;visibility:visible}
   .new{margin-left:14px;background:#0eb54e;border-radius:4px;padding:1px 6px;font-size:9.5px;line-height:14px;font-weight:700;letter-spacing:.3px}
   .dp{font-size:14px;line-height:21px;font-weight:600;white-space:nowrap}
   .dp em{font-style:normal;font-weight:400;opacity:.7}
@@ -196,8 +201,8 @@
     .readout{grid-template-columns:84px 1fr}
     .readout b{font-size:20px;line-height:26px;padding:10px 12px}
     .pills li{padding:6px 12px;font-size:12.5px;line-height:19px}
-    .atile{gap:10px;padding:10px 12px;align-items:flex-start}
-    .abx{margin-top:2px}
+    .atile{gap:10px;padding:10px 12px}
+    .dn b .tip{margin-left:0}
     .dn b{flex-wrap:wrap;gap:4px 8px}
     .dn small{white-space:normal}
     .new{margin-left:0}
@@ -434,7 +439,7 @@ function renderFeats(){
   else if(p==='calling'&&S.dialer==='advanced'){ title='Everything in Basic Dialer, plus'; groups=F.advanced; }
   else { title='Everything in this plan'; groups=F[p==='calling'?'basic':p]; }
   $('feats').innerHTML=`<h3>${title}</h3><div class="fgrid">${groups.map(([h,items])=>`<div><div class="gh">${h}</div><ul class="ok">${items.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>`
-    +(p==='business'&&!isSales(p)?`<div class="addf ${S.ci?'on':''}"><div class="gh">Power &amp; Parallel Dialer + Call Intelligence<span class="tag">${S.ci?'Added':'Add-on'}</span></div><ul class="ok">${F.ciAddon.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:'');
+    +(p==='business'&&!isSales(p)?`<div class="addf ${S.ci?'on':''}"><div class="gh">Parallel/Power + Call Coaching<span class="tag">${S.ci?'Added':'Add-on'}</span></div><ul class="ok">${F.ciAddon.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:'');
 }
 function sliderHtml(){
   const p=S.p, st=stops(p), n=st.length-1, i=S.vol[p];
@@ -452,10 +457,12 @@ function addonsHtml(){
   if(isSales(p)) return '';
   if(p==='starter') return '';
   const calls=planCalls(), list=[];
-  if(p==='business') list.push(['ci','Dialer + Call Intelligence','Power &amp; Parallel Dialer, Battlecards, AI Notes',ciFee(calls),false]);
+  // [key, name, tooltip, monthly fee, NEW badge]
+  if(p==='business') list.push(['ci','Parallel/Power + Call Coaching','',ciFee(calls),false]);
   list.push(['dp','Dynamic Presence',"Local number in your prospect's area code",dpFee(calls),true]);
-  return `<div class="tbox"><div class="th">Add-ons</div><div class="atiles">${list.map(([key,name,desc,pr,isNew])=>
-    `<button class="atile ${S[key]?'on':''}" data-a="${key}" role="checkbox" aria-checked="${S[key]}"><span class="abx" aria-hidden="true">${S[key]?'✓':''}</span><span class="dn"><b>${name}${isNew?'<span class="new">NEW</span>':''}</b><small>${desc}</small></span><span class="dp">+${money(pr)}<em>/mo</em></span></button>`).join('')}</div></div>`;
+  const tip=t=>t?`<span class="tip">i<span class="tipb" role="tooltip">${t}</span></span>`:'';
+  return `<div class="tbox"><div class="th">Add-ons</div><div class="atiles">${list.map(([key,name,t,pr,isNew])=>
+    `<button class="atile ${S[key]?'on':''}" data-a="${key}" role="checkbox" aria-checked="${S[key]}"><span class="abx" aria-hidden="true">${S[key]?'✓':''}</span><span class="dn"><b>${name}${tip(t)}${isNew?'<span class="new">NEW</span>':''}</b></span><span class="dp">+${money(pr)}<em>/mo</em></span></button>`).join('')}</div></div>`;
 }
 function dialHtml(){
   const i=Math.min(S.vol.calling,PRICING.calling.rungs.length-1), sales=isSales('calling');
@@ -561,6 +568,8 @@ function render(){
   const c=$('card');
   c.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{S.dialer=b.dataset.t;render();});
   c.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{S[b.dataset.a]=!S[b.dataset.a];render();});
+  // tapping the info icon shows its tooltip instead of ticking the add-on (touch screens have no hover)
+  c.querySelectorAll('.tip').forEach(t=>t.onclick=e=>{e.stopPropagation();t.classList.toggle('show');});
   c.querySelectorAll('[data-stop]').forEach(b=>b.onclick=()=>{S.vol[S.p]=+b.dataset.stop;render();});
   const r=$('rng'); r.oninput=()=>{ if(+r.value===S.vol[S.p]) return; S.vol[S.p]=+r.value; dragging=true; render(); dragging=false; };
 }

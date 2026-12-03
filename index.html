@@ -161,7 +161,7 @@
   .tbox{padding:0 0 22px}
   .th{font-size:11.5px;line-height:17px;font-weight:600;letter-spacing:.9px;text-transform:uppercase;opacity:.85;margin-bottom:6px}
   .atiles{display:flex;flex-direction:column;gap:8px}
-  .atile{display:flex;align-items:center;gap:14px;min-height:62px;width:100%;text-align:left;color:#fff;padding:10px 12px 10px 16px;border-radius:12px;background:rgba(12,6,70,.18);border:1px solid rgba(255,255,255,.2)}
+  .atile{display:flex;align-items:center;gap:14px;min-height:54px;width:100%;text-align:left;color:#fff;padding:10px 12px 10px 16px;border-radius:12px;background:rgba(12,6,70,.18);border:1px solid rgba(255,255,255,.2)}
   .atile.on{background:rgba(12,6,70,.28);border-color:rgba(255,255,255,.35)}
   .atile:focus-visible{outline:2px solid #fff;outline-offset:2px}
   .abx{width:22px;height:22px;flex:none;border-radius:6px;border:1px solid rgba(255,255,255,.6);display:grid;place-items:center;font-size:13px;font-weight:600;line-height:1}
@@ -170,6 +170,11 @@
   .dn{flex:1;display:flex;flex-direction:column;gap:1px;min-width:0}
   .dn b{font-size:14px;line-height:21px;font-weight:500;display:flex;align-items:center}
   .dn small{font-size:12px;line-height:18px;opacity:.72;white-space:nowrap}
+  .tip{position:relative;flex:none;display:inline-grid;place-items:center;width:16px;height:16px;margin-left:8px;border-radius:50%;border:1px solid currentColor;font-size:10px;line-height:1;font-weight:600;opacity:.8;cursor:help}
+  .tip:hover{opacity:1}
+  .tipb{position:absolute;bottom:calc(100% + 9px);left:50%;transform:translateX(-50%);width:max-content;max-width:min(300px,80vw);padding:7px 10px;border-radius:8px;background:#120155;color:#fff;font-size:12px;line-height:17px;font-weight:400;text-align:center;white-space:normal;box-shadow:0 6px 18px rgba(10,4,60,.3);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s,visibility .15s;z-index:5}
+  .tipb::after{content:&quot;&quot;;position:absolute;top:100%;left:50%;margin-left:-5px;border:5px solid transparent;border-top-color:#120155}
+  .tip:hover .tipb,.tip.show .tipb,.atile:focus-visible .tipb{opacity:1;visibility:visible}
   .new{margin-left:14px;background:#0eb54e;border-radius:4px;padding:1px 6px;font-size:9.5px;line-height:14px;font-weight:700;letter-spacing:.3px}
   .dp{font-size:14px;line-height:21px;font-weight:600;white-space:nowrap}
   .dp em{font-style:normal;font-weight:400;opacity:.7}
@@ -249,8 +254,8 @@
     .readout{grid-template-columns:84px 1fr}
     .readout b{font-size:20px;line-height:26px;padding:10px 12px}
     .pills li{padding:6px 12px;font-size:12.5px;line-height:19px}
-    .atile{gap:10px;padding:10px 12px;align-items:flex-start}
-    .abx{margin-top:2px}
+    .atile{gap:10px;padding:10px 12px}
+    .dn b .tip{margin-left:0}
     .dn b{flex-wrap:wrap;gap:4px 8px}
     .dn small{white-space:normal}
     .new{margin-left:0}
@@ -425,7 +430,7 @@ function renderFeats(){
   else if(p===&#x27;calling&#x27;&amp;&amp;S.dialer===&#x27;advanced&#x27;){ title=&#x27;Everything in Basic Dialer, plus&#x27;; groups=F.advanced; }
   else { title=&#x27;Everything in this plan&#x27;; groups=F[p===&#x27;calling&#x27;?&#x27;basic&#x27;:p]; }
   $(&#x27;feats&#x27;).innerHTML=`&lt;h3&gt;${title}&lt;/h3&gt;&lt;div class=&quot;fgrid&quot;&gt;${groups.map(([h,items])=&gt;`&lt;div&gt;&lt;div class=&quot;gh&quot;&gt;${h}&lt;/div&gt;&lt;ul class=&quot;ok&quot;&gt;${items.map(x=&gt;`&lt;li&gt;${x}&lt;/li&gt;`).join(&#x27;&#x27;)}&lt;/ul&gt;&lt;/div&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;`
-    +(p===&#x27;business&#x27;&amp;&amp;!isSales(p)?`&lt;div class=&quot;addf ${S.ci?&#x27;on&#x27;:&#x27;&#x27;}&quot;&gt;&lt;div class=&quot;gh&quot;&gt;Power &amp;amp; Parallel Dialer + Call Intelligence&lt;span class=&quot;tag&quot;&gt;${S.ci?&#x27;Added&#x27;:&#x27;Add-on&#x27;}&lt;/span&gt;&lt;/div&gt;&lt;ul class=&quot;ok&quot;&gt;${F.ciAddon.map(x=&gt;`&lt;li&gt;${x}&lt;/li&gt;`).join(&#x27;&#x27;)}&lt;/ul&gt;&lt;/div&gt;`:&#x27;&#x27;);
+    +(p===&#x27;business&#x27;&amp;&amp;!isSales(p)?`&lt;div class=&quot;addf ${S.ci?&#x27;on&#x27;:&#x27;&#x27;}&quot;&gt;&lt;div class=&quot;gh&quot;&gt;Parallel/Power + Call Coaching&lt;span class=&quot;tag&quot;&gt;${S.ci?&#x27;Added&#x27;:&#x27;Add-on&#x27;}&lt;/span&gt;&lt;/div&gt;&lt;ul class=&quot;ok&quot;&gt;${F.ciAddon.map(x=&gt;`&lt;li&gt;${x}&lt;/li&gt;`).join(&#x27;&#x27;)}&lt;/ul&gt;&lt;/div&gt;`:&#x27;&#x27;);
 }
 function sliderHtml(){
   const p=S.p, st=stops(p), n=st.length-1, i=S.vol[p];
@@ -443,10 +448,12 @@ function addonsHtml(){
   if(isSales(p)) return &#x27;&#x27;;
   if(p===&#x27;starter&#x27;) return &#x27;&#x27;;
   const calls=planCalls(), list=[];
-  if(p===&#x27;business&#x27;) list.push([&#x27;ci&#x27;,&#x27;Dialer + Call Intelligence&#x27;,&#x27;Power &amp;amp; Parallel Dialer, Battlecards, AI Notes&#x27;,ciFee(calls),false]);
+  // [key, name, tooltip, monthly fee, NEW badge]
+  if(p===&#x27;business&#x27;) list.push([&#x27;ci&#x27;,&#x27;Parallel/Power + Call Coaching&#x27;,&#x27;&#x27;,ciFee(calls),false]);
   list.push([&#x27;dp&#x27;,&#x27;Dynamic Presence&#x27;,&quot;Local number in your prospect&#x27;s area code&quot;,dpFee(calls),true]);
-  return `&lt;div class=&quot;tbox&quot;&gt;&lt;div class=&quot;th&quot;&gt;Add-ons&lt;/div&gt;&lt;div class=&quot;atiles&quot;&gt;${list.map(([key,name,desc,pr,isNew])=&gt;
-    `&lt;button class=&quot;atile ${S[key]?&#x27;on&#x27;:&#x27;&#x27;}&quot; data-a=&quot;${key}&quot; role=&quot;checkbox&quot; aria-checked=&quot;${S[key]}&quot;&gt;&lt;span class=&quot;abx&quot; aria-hidden=&quot;true&quot;&gt;${S[key]?&#x27;✓&#x27;:&#x27;&#x27;}&lt;/span&gt;&lt;span class=&quot;dn&quot;&gt;&lt;b&gt;${name}${isNew?&#x27;&lt;span class=&quot;new&quot;&gt;NEW&lt;/span&gt;&#x27;:&#x27;&#x27;}&lt;/b&gt;&lt;small&gt;${desc}&lt;/small&gt;&lt;/span&gt;&lt;span class=&quot;dp&quot;&gt;+${money(pr)}&lt;em&gt;/mo&lt;/em&gt;&lt;/span&gt;&lt;/button&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;&lt;/div&gt;`;
+  const tip=t=&gt;t?`&lt;span class=&quot;tip&quot;&gt;i&lt;span class=&quot;tipb&quot; role=&quot;tooltip&quot;&gt;${t}&lt;/span&gt;&lt;/span&gt;`:&#x27;&#x27;;
+  return `&lt;div class=&quot;tbox&quot;&gt;&lt;div class=&quot;th&quot;&gt;Add-ons&lt;/div&gt;&lt;div class=&quot;atiles&quot;&gt;${list.map(([key,name,t,pr,isNew])=&gt;
+    `&lt;button class=&quot;atile ${S[key]?&#x27;on&#x27;:&#x27;&#x27;}&quot; data-a=&quot;${key}&quot; role=&quot;checkbox&quot; aria-checked=&quot;${S[key]}&quot;&gt;&lt;span class=&quot;abx&quot; aria-hidden=&quot;true&quot;&gt;${S[key]?&#x27;✓&#x27;:&#x27;&#x27;}&lt;/span&gt;&lt;span class=&quot;dn&quot;&gt;&lt;b&gt;${name}${tip(t)}${isNew?&#x27;&lt;span class=&quot;new&quot;&gt;NEW&lt;/span&gt;&#x27;:&#x27;&#x27;}&lt;/b&gt;&lt;/span&gt;&lt;span class=&quot;dp&quot;&gt;+${money(pr)}&lt;em&gt;/mo&lt;/em&gt;&lt;/span&gt;&lt;/button&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;&lt;/div&gt;`;
 }
 function dialHtml(){
   const i=Math.min(S.vol.calling,PRICING.calling.rungs.length-1), sales=isSales(&#x27;calling&#x27;);
@@ -552,6 +559,8 @@ function render(){
   const c=$(&#x27;card&#x27;);
   c.querySelectorAll(&#x27;[data-t]&#x27;).forEach(b=&gt;b.onclick=()=&gt;{S.dialer=b.dataset.t;render();});
   c.querySelectorAll(&#x27;[data-a]&#x27;).forEach(b=&gt;b.onclick=()=&gt;{S[b.dataset.a]=!S[b.dataset.a];render();});
+  // tapping the info icon shows its tooltip instead of ticking the add-on (touch screens have no hover)
+  c.querySelectorAll(&#x27;.tip&#x27;).forEach(t=&gt;t.onclick=e=&gt;{e.stopPropagation();t.classList.toggle(&#x27;show&#x27;);});
   c.querySelectorAll(&#x27;[data-stop]&#x27;).forEach(b=&gt;b.onclick=()=&gt;{S.vol[S.p]=+b.dataset.stop;render();});
   const r=$(&#x27;rng&#x27;); r.oninput=()=&gt;{ if(+r.value===S.vol[S.p]) return; S.vol[S.p]=+r.value; dragging=true; render(); dragging=false; };
 }
@@ -676,7 +685,7 @@ render();
   .tbox{padding:0 0 22px}
   .th{font-size:11.5px;line-height:17px;font-weight:600;letter-spacing:.9px;text-transform:uppercase;opacity:.85;margin-bottom:6px}
   .atiles{display:flex;flex-direction:column;gap:8px}
-  .atile{display:flex;align-items:center;gap:14px;min-height:62px;width:100%;text-align:left;color:#fff;padding:10px 12px 10px 16px;border-radius:12px;background:rgba(12,6,70,.18);border:1px solid rgba(255,255,255,.2)}
+  .atile{display:flex;align-items:center;gap:14px;min-height:54px;width:100%;text-align:left;color:#fff;padding:10px 12px 10px 16px;border-radius:12px;background:rgba(12,6,70,.18);border:1px solid rgba(255,255,255,.2)}
   .atile.on{background:rgba(12,6,70,.28);border-color:rgba(255,255,255,.35)}
   .atile:focus-visible{outline:2px solid #fff;outline-offset:2px}
   .abx{width:22px;height:22px;flex:none;border-radius:6px;border:1px solid rgba(255,255,255,.6);display:grid;place-items:center;font-size:13px;font-weight:600;line-height:1}
@@ -685,6 +694,11 @@ render();
   .dn{flex:1;display:flex;flex-direction:column;gap:1px;min-width:0}
   .dn b{font-size:14px;line-height:21px;font-weight:500;display:flex;align-items:center}
   .dn small{font-size:12px;line-height:18px;opacity:.72;white-space:nowrap}
+  .tip{position:relative;flex:none;display:inline-grid;place-items:center;width:16px;height:16px;margin-left:8px;border-radius:50%;border:1px solid currentColor;font-size:10px;line-height:1;font-weight:600;opacity:.8;cursor:help}
+  .tip:hover{opacity:1}
+  .tipb{position:absolute;bottom:calc(100% + 9px);left:50%;transform:translateX(-50%);width:max-content;max-width:min(300px,80vw);padding:7px 10px;border-radius:8px;background:#120155;color:#fff;font-size:12px;line-height:17px;font-weight:400;text-align:center;white-space:normal;box-shadow:0 6px 18px rgba(10,4,60,.3);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s,visibility .15s;z-index:5}
+  .tipb::after{content:&quot;&quot;;position:absolute;top:100%;left:50%;margin-left:-5px;border:5px solid transparent;border-top-color:#120155}
+  .tip:hover .tipb,.tip.show .tipb,.atile:focus-visible .tipb{opacity:1;visibility:visible}
   .new{margin-left:14px;background:#0eb54e;border-radius:4px;padding:1px 6px;font-size:9.5px;line-height:14px;font-weight:700;letter-spacing:.3px}
   .dp{font-size:14px;line-height:21px;font-weight:600;white-space:nowrap}
   .dp em{font-style:normal;font-weight:400;opacity:.7}
@@ -764,8 +778,8 @@ render();
     .readout{grid-template-columns:84px 1fr}
     .readout b{font-size:20px;line-height:26px;padding:10px 12px}
     .pills li{padding:6px 12px;font-size:12.5px;line-height:19px}
-    .atile{gap:10px;padding:10px 12px;align-items:flex-start}
-    .abx{margin-top:2px}
+    .atile{gap:10px;padding:10px 12px}
+    .dn b .tip{margin-left:0}
     .dn b{flex-wrap:wrap;gap:4px 8px}
     .dn small{white-space:normal}
     .new{margin-left:0}
@@ -1002,7 +1016,7 @@ function renderFeats(){
   else if(p===&#x27;calling&#x27;&amp;&amp;S.dialer===&#x27;advanced&#x27;){ title=&#x27;Everything in Basic Dialer, plus&#x27;; groups=F.advanced; }
   else { title=&#x27;Everything in this plan&#x27;; groups=F[p===&#x27;calling&#x27;?&#x27;basic&#x27;:p]; }
   $(&#x27;feats&#x27;).innerHTML=`&lt;h3&gt;${title}&lt;/h3&gt;&lt;div class=&quot;fgrid&quot;&gt;${groups.map(([h,items])=&gt;`&lt;div&gt;&lt;div class=&quot;gh&quot;&gt;${h}&lt;/div&gt;&lt;ul class=&quot;ok&quot;&gt;${items.map(x=&gt;`&lt;li&gt;${x}&lt;/li&gt;`).join(&#x27;&#x27;)}&lt;/ul&gt;&lt;/div&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;`
-    +(p===&#x27;business&#x27;&amp;&amp;!isSales(p)?`&lt;div class=&quot;addf ${S.ci?&#x27;on&#x27;:&#x27;&#x27;}&quot;&gt;&lt;div class=&quot;gh&quot;&gt;Power &amp;amp; Parallel Dialer + Call Intelligence&lt;span class=&quot;tag&quot;&gt;${S.ci?&#x27;Added&#x27;:&#x27;Add-on&#x27;}&lt;/span&gt;&lt;/div&gt;&lt;ul class=&quot;ok&quot;&gt;${F.ciAddon.map(x=&gt;`&lt;li&gt;${x}&lt;/li&gt;`).join(&#x27;&#x27;)}&lt;/ul&gt;&lt;/div&gt;`:&#x27;&#x27;);
+    +(p===&#x27;business&#x27;&amp;&amp;!isSales(p)?`&lt;div class=&quot;addf ${S.ci?&#x27;on&#x27;:&#x27;&#x27;}&quot;&gt;&lt;div class=&quot;gh&quot;&gt;Parallel/Power + Call Coaching&lt;span class=&quot;tag&quot;&gt;${S.ci?&#x27;Added&#x27;:&#x27;Add-on&#x27;}&lt;/span&gt;&lt;/div&gt;&lt;ul class=&quot;ok&quot;&gt;${F.ciAddon.map(x=&gt;`&lt;li&gt;${x}&lt;/li&gt;`).join(&#x27;&#x27;)}&lt;/ul&gt;&lt;/div&gt;`:&#x27;&#x27;);
 }
 function sliderHtml(){
   const p=S.p, st=stops(p), n=st.length-1, i=S.vol[p];
@@ -1020,10 +1034,12 @@ function addonsHtml(){
   if(isSales(p)) return &#x27;&#x27;;
   if(p===&#x27;starter&#x27;) return &#x27;&#x27;;
   const calls=planCalls(), list=[];
-  if(p===&#x27;business&#x27;) list.push([&#x27;ci&#x27;,&#x27;Dialer + Call Intelligence&#x27;,&#x27;Power &amp;amp; Parallel Dialer, Battlecards, AI Notes&#x27;,ciFee(calls),false]);
+  // [key, name, tooltip, monthly fee, NEW badge]
+  if(p===&#x27;business&#x27;) list.push([&#x27;ci&#x27;,&#x27;Parallel/Power + Call Coaching&#x27;,&#x27;&#x27;,ciFee(calls),false]);
   list.push([&#x27;dp&#x27;,&#x27;Dynamic Presence&#x27;,&quot;Local number in your prospect&#x27;s area code&quot;,dpFee(calls),true]);
-  return `&lt;div class=&quot;tbox&quot;&gt;&lt;div class=&quot;th&quot;&gt;Add-ons&lt;/div&gt;&lt;div class=&quot;atiles&quot;&gt;${list.map(([key,name,desc,pr,isNew])=&gt;
-    `&lt;button class=&quot;atile ${S[key]?&#x27;on&#x27;:&#x27;&#x27;}&quot; data-a=&quot;${key}&quot; role=&quot;checkbox&quot; aria-checked=&quot;${S[key]}&quot;&gt;&lt;span class=&quot;abx&quot; aria-hidden=&quot;true&quot;&gt;${S[key]?&#x27;✓&#x27;:&#x27;&#x27;}&lt;/span&gt;&lt;span class=&quot;dn&quot;&gt;&lt;b&gt;${name}${isNew?&#x27;&lt;span class=&quot;new&quot;&gt;NEW&lt;/span&gt;&#x27;:&#x27;&#x27;}&lt;/b&gt;&lt;small&gt;${desc}&lt;/small&gt;&lt;/span&gt;&lt;span class=&quot;dp&quot;&gt;+${money(pr)}&lt;em&gt;/mo&lt;/em&gt;&lt;/span&gt;&lt;/button&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;&lt;/div&gt;`;
+  const tip=t=&gt;t?`&lt;span class=&quot;tip&quot;&gt;i&lt;span class=&quot;tipb&quot; role=&quot;tooltip&quot;&gt;${t}&lt;/span&gt;&lt;/span&gt;`:&#x27;&#x27;;
+  return `&lt;div class=&quot;tbox&quot;&gt;&lt;div class=&quot;th&quot;&gt;Add-ons&lt;/div&gt;&lt;div class=&quot;atiles&quot;&gt;${list.map(([key,name,t,pr,isNew])=&gt;
+    `&lt;button class=&quot;atile ${S[key]?&#x27;on&#x27;:&#x27;&#x27;}&quot; data-a=&quot;${key}&quot; role=&quot;checkbox&quot; aria-checked=&quot;${S[key]}&quot;&gt;&lt;span class=&quot;abx&quot; aria-hidden=&quot;true&quot;&gt;${S[key]?&#x27;✓&#x27;:&#x27;&#x27;}&lt;/span&gt;&lt;span class=&quot;dn&quot;&gt;&lt;b&gt;${name}${tip(t)}${isNew?&#x27;&lt;span class=&quot;new&quot;&gt;NEW&lt;/span&gt;&#x27;:&#x27;&#x27;}&lt;/b&gt;&lt;/span&gt;&lt;span class=&quot;dp&quot;&gt;+${money(pr)}&lt;em&gt;/mo&lt;/em&gt;&lt;/span&gt;&lt;/button&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;&lt;/div&gt;`;
 }
 function dialHtml(){
   const i=Math.min(S.vol.calling,PRICING.calling.rungs.length-1), sales=isSales(&#x27;calling&#x27;);
@@ -1129,6 +1145,8 @@ function render(){
   const c=$(&#x27;card&#x27;);
   c.querySelectorAll(&#x27;[data-t]&#x27;).forEach(b=&gt;b.onclick=()=&gt;{S.dialer=b.dataset.t;render();});
   c.querySelectorAll(&#x27;[data-a]&#x27;).forEach(b=&gt;b.onclick=()=&gt;{S[b.dataset.a]=!S[b.dataset.a];render();});
+  // tapping the info icon shows its tooltip instead of ticking the add-on (touch screens have no hover)
+  c.querySelectorAll(&#x27;.tip&#x27;).forEach(t=&gt;t.onclick=e=&gt;{e.stopPropagation();t.classList.toggle(&#x27;show&#x27;);});
   c.querySelectorAll(&#x27;[data-stop]&#x27;).forEach(b=&gt;b.onclick=()=&gt;{S.vol[S.p]=+b.dataset.stop;render();});
   const r=$(&#x27;rng&#x27;); r.oninput=()=&gt;{ if(+r.value===S.vol[S.p]) return; S.vol[S.p]=+r.value; dragging=true; render(); dragging=false; };
 }
