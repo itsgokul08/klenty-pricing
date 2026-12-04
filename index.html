@@ -186,7 +186,9 @@
 
   .pills{list-style:none;margin:-6px 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:8px 6px}
   .pills li{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.28);font-size:12.5px;line-height:20px;font-weight:600;white-space:nowrap;box-shadow:0 1px 6px rgba(10,4,60,.13),inset 0 1px 0 rgba(255,255,255,.1)}
-  .cfg .pills.rd{margin:16px 0 0}
+  /* Starter pills stay on one line (short K numbers, smaller on phones) */
+  .cfg .pills.rd{margin:16px 0 0;flex-wrap:nowrap}
+  .rd li{padding:7px 10px;font-size:12px}
   .pills li svg{flex:none;opacity:1;width:15px;height:15px;stroke-width:1.6}
   .pills li.grn{background:rgba(23,167,90,.85);border-color:rgba(95,227,154,.75);color:#fff}
   .list{list-style:none;margin:0;padding:20px 0;display:flex;flex-direction:column;gap:10px}
@@ -273,7 +275,13 @@
     #faq{max-width:calc(100% - 32px);margin-top:64px;padding-bottom:72px}
     .fqh{font-size:15px;line-height:22px}
     .ctab{grid-template-columns:1fr}
+    /* phones: three equal pills in one row; a label may wrap inside its pill */
+    .cfg .pills.rd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+    .rd li{justify-content:center;text-align:center;white-space:normal;padding:6px 8px;font-size:11.5px;line-height:15px;border-radius:14px;min-height:36px}
     .ctab table+table thead{display:none}
+  }
+  @media (max-width:430px){
+    .rd li svg{display:none}
   }
   @media (max-width:370px){
     .chips{gap:6px}
@@ -459,7 +467,7 @@ function sliderHtml(){
   const val = p===&#x27;calling&#x27;?`${st[i]} dials/day`:isSales(p)?`${PRICING[p].salesAbove} ${PRICING[p].unit}`:`${num(PRICING[p].tiers[i][0])} ${PRICING[p].unit}`;
   const read = p!==&#x27;starter&#x27; ? &#x27;&#x27; : (()=&gt;{ const sales=isSales(p), c=sales?200000:PRICING.starter.tiers[i][0];
     // monthly contacts and emails for the chosen tier, in the same pill style as the other plans
-    return `&lt;ul class=&quot;pills rd&quot; aria-label=&quot;Included in this plan&quot;&gt;&lt;li&gt;${ic(&#x27;users&#x27;)}${num(c)}${sales?&#x27;+&#x27;:&#x27;&#x27;} contacts&lt;/li&gt;&lt;li&gt;${ic(&#x27;mail&#x27;)}${sales?&#x27;Custom email volume&#x27;:num(c*EMAILS_PER_CONTACT)+&#x27; emails&#x27;}&lt;/li&gt;&lt;li&gt;${ic(&#x27;ai&#x27;)}1,000 AI credits&lt;/li&gt;&lt;/ul&gt;`; })();
+    return `&lt;ul class=&quot;pills rd&quot; aria-label=&quot;Included in this plan&quot;&gt;&lt;li&gt;${ic(&#x27;users&#x27;)}${k(c)}${sales?&#x27;+&#x27;:&#x27;&#x27;} contacts&lt;/li&gt;&lt;li&gt;${ic(&#x27;mail&#x27;)}${sales?&#x27;Custom emails&#x27;:k(c*EMAILS_PER_CONTACT)+&#x27; emails&#x27;}&lt;/li&gt;&lt;li&gt;${ic(&#x27;ai&#x27;)}1,000 AI credits&lt;/li&gt;&lt;/ul&gt;`; })();
   return `&lt;div class=&quot;cfg&quot;&gt;&lt;div class=&quot;lr&quot;&gt;&lt;span&gt;${lab}&lt;/span&gt;&lt;/div&gt;
     &lt;div class=&quot;rng&quot;&gt;&lt;div class=&quot;trk&quot;&gt;&lt;i style=&quot;width:${i/n*100}%&quot;&gt;&lt;/i&gt;&lt;/div&gt;${st.slice(1,-1).map((_,j)=&gt;`&lt;span class=&quot;tk&quot; style=&quot;left:${(j+1)/n*100}%&quot;&gt;&lt;/span&gt;`).join(&#x27;&#x27;)}
       &lt;input type=&quot;range&quot; id=&quot;rng&quot; min=&quot;0&quot; max=&quot;${n}&quot; step=&quot;1&quot; value=&quot;${i}&quot; aria-label=&quot;${lab}&quot; aria-valuetext=&quot;${val}&quot;&gt;&lt;/div&gt;
@@ -732,7 +740,9 @@ render();
 
   .pills{list-style:none;margin:-6px 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:8px 6px}
   .pills li{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.28);font-size:12.5px;line-height:20px;font-weight:600;white-space:nowrap;box-shadow:0 1px 6px rgba(10,4,60,.13),inset 0 1px 0 rgba(255,255,255,.1)}
-  .cfg .pills.rd{margin:16px 0 0}
+  /* Starter pills stay on one line (short K numbers, smaller on phones) */
+  .cfg .pills.rd{margin:16px 0 0;flex-wrap:nowrap}
+  .rd li{padding:7px 10px;font-size:12px}
   .pills li svg{flex:none;opacity:1;width:15px;height:15px;stroke-width:1.6}
   .pills li.grn{background:rgba(23,167,90,.85);border-color:rgba(95,227,154,.75);color:#fff}
   .list{list-style:none;margin:0;padding:20px 0;display:flex;flex-direction:column;gap:10px}
@@ -819,7 +829,13 @@ render();
     #faq{max-width:calc(100% - 32px);margin-top:64px;padding-bottom:72px}
     .fqh{font-size:15px;line-height:22px}
     .ctab{grid-template-columns:1fr}
+    /* phones: three equal pills in one row; a label may wrap inside its pill */
+    .cfg .pills.rd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+    .rd li{justify-content:center;text-align:center;white-space:normal;padding:6px 8px;font-size:11.5px;line-height:15px;border-radius:14px;min-height:36px}
     .ctab table+table thead{display:none}
+  }
+  @media (max-width:430px){
+    .rd li svg{display:none}
   }
   @media (max-width:370px){
     .chips{gap:6px}
@@ -1067,7 +1083,7 @@ function sliderHtml(){
   const val = p===&#x27;calling&#x27;?`${st[i]} dials/day`:isSales(p)?`${PRICING[p].salesAbove} ${PRICING[p].unit}`:`${num(PRICING[p].tiers[i][0])} ${PRICING[p].unit}`;
   const read = p!==&#x27;starter&#x27; ? &#x27;&#x27; : (()=&gt;{ const sales=isSales(p), c=sales?200000:PRICING.starter.tiers[i][0];
     // monthly contacts and emails for the chosen tier, in the same pill style as the other plans
-    return `&lt;ul class=&quot;pills rd&quot; aria-label=&quot;Included in this plan&quot;&gt;&lt;li&gt;${ic(&#x27;users&#x27;)}${num(c)}${sales?&#x27;+&#x27;:&#x27;&#x27;} contacts&lt;/li&gt;&lt;li&gt;${ic(&#x27;mail&#x27;)}${sales?&#x27;Custom email volume&#x27;:num(c*EMAILS_PER_CONTACT)+&#x27; emails&#x27;}&lt;/li&gt;&lt;li&gt;${ic(&#x27;ai&#x27;)}1,000 AI credits&lt;/li&gt;&lt;/ul&gt;`; })();
+    return `&lt;ul class=&quot;pills rd&quot; aria-label=&quot;Included in this plan&quot;&gt;&lt;li&gt;${ic(&#x27;users&#x27;)}${k(c)}${sales?&#x27;+&#x27;:&#x27;&#x27;} contacts&lt;/li&gt;&lt;li&gt;${ic(&#x27;mail&#x27;)}${sales?&#x27;Custom emails&#x27;:k(c*EMAILS_PER_CONTACT)+&#x27; emails&#x27;}&lt;/li&gt;&lt;li&gt;${ic(&#x27;ai&#x27;)}1,000 AI credits&lt;/li&gt;&lt;/ul&gt;`; })();
   return `&lt;div class=&quot;cfg&quot;&gt;&lt;div class=&quot;lr&quot;&gt;&lt;span&gt;${lab}&lt;/span&gt;&lt;/div&gt;
     &lt;div class=&quot;rng&quot;&gt;&lt;div class=&quot;trk&quot;&gt;&lt;i style=&quot;width:${i/n*100}%&quot;&gt;&lt;/i&gt;&lt;/div&gt;${st.slice(1,-1).map((_,j)=&gt;`&lt;span class=&quot;tk&quot; style=&quot;left:${(j+1)/n*100}%&quot;&gt;&lt;/span&gt;`).join(&#x27;&#x27;)}
       &lt;input type=&quot;range&quot; id=&quot;rng&quot; min=&quot;0&quot; max=&quot;${n}&quot; step=&quot;1&quot; value=&quot;${i}&quot; aria-label=&quot;${lab}&quot; aria-valuetext=&quot;${val}&quot;&gt;&lt;/div&gt;
