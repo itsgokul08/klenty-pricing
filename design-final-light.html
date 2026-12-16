@@ -157,6 +157,11 @@
   .noadd-w{padding:14px 0 6px}
   .noadd{padding:14px 18px;border-radius:12px;background:rgba(12,6,70,.18);border:1px solid rgba(255,255,255,.2);font-size:14px;line-height:21px;color:rgba(255,255,255,.8)}
 
+  .stats{list-style:none;margin:-6px 0 22px;padding:18px 20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-radius:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+  .stats li{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .stats b{font-size:20px;line-height:26px;font-weight:500;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stats span{font-size:12px;line-height:16px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+  @media (max-width:480px){.stats{padding:14px;gap:8px;grid-template-columns:repeat(3,auto);justify-content:space-between}.stats b{font-size:16px;line-height:22px}.stats span{font-size:10.5px;letter-spacing:.05em}}
   .pills{list-style:none;margin:-6px 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:8px 6px}
   .pills li{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.28);font-size:12.5px;line-height:20px;font-weight:600;white-space:nowrap;box-shadow:0 1px 6px rgba(10,4,60,.13),inset 0 1px 0 rgba(255,255,255,.1)}
   /* Starter pills stay on one line (short K numbers, smaller on phones) */
@@ -301,6 +306,11 @@
   .list li{color:#43428c}
   .list li::before{border-color:#b9b8d6;color:var(--brand)}
   .list em{opacity:1;color:#7a7995}
+  .stats{background:#fff;border-color:#dbd8f4;box-shadow:0 1px 4px rgba(80,78,228,.09)}
+  .stats b{color:var(--navy)}
+  .stats span{color:#6d6c8c}
+  .card.adv .stats{border-color:#c4d0ee}
+  .card.adv .stats b{color:#1f3f9e}
   .pills li{background:#fff;border-color:#dbd8f4;color:#2a2672;box-shadow:0 1px 4px rgba(80,78,228,.09)}
   .pills li svg{opacity:1;color:var(--brand)}
   .pills li.grn{background:#e3f7eb;border-color:#a3e0bd;color:#0c7f40}
@@ -589,8 +599,8 @@ function pillsHtml(t,plus){
 function callPillsHtml(i,plus){
   const C=PRICING.calling, x=plus?'+':'';
   // dials/day is already shown in the dropdown, so the pills carry the monthly total
-  const P=[['phone',`${num(C.rungs[i]*C.days)}${x} dials`],['users','Unlimited users','grn'],['hash',`${num(callNumbers(C.rungs[i]))}${x} US numbers`]];
-  return `<ul class="pills" aria-label="Included in this plan">${P.map(([n,l,k])=>`<li class="${k||''}">${ic(n)}${l}</li>`).join('')}</ul>`;
+  const P=[[`${num(C.rungs[i]*C.days)}${x}`,'Dials'],['Unlimited','Users'],[`${num(callNumbers(C.rungs[i]))}${x}`,'US numbers']];
+  return `<ul class="stats" aria-label="Included in this plan">${P.map(([v,l])=>`<li><b>${v}</b><span>${l}</span></li>`).join('')}</ul>`;
 }
 function renderCard(){
   const p=S.p, c=$('card'), T=totals();
