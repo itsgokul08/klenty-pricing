@@ -103,6 +103,12 @@
   .card.adv .ddm li[aria-selected=true]{color:#1f3f9e}
   .card.adv .ddm{background:linear-gradient(180deg,rgba(44,88,196,.88) 0%,rgba(30,62,156,.92) 45%,rgba(19,42,107,.95) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 18px 40px rgba(10,24,70,.45)}
   .card.adv .ddm li[aria-selected=true]{background:linear-gradient(180deg,#fff 0%,#eef3ff 100%);box-shadow:inset 0 1px 0 #fff,0 2px 8px rgba(10,24,70,.25)}
+  .ddrow{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px}
+  .ddb>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ddv{margin-top:8px;height:50px;display:flex;align-items:baseline;justify-content:center;gap:2px;padding:14px 12px 0;border-radius:8px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:#fff;font:700 18px/22px var(--text);white-space:nowrap;overflow:hidden}
+  .ddv small{font-size:13px;font-weight:500;opacity:.75}
+  .ddv.sales{font-size:15px}
+  @media (max-width:480px){.ddrow{gap:8px}.ddb{padding:0 12px}.ddx{display:none}.ddv{padding:14px 6px 0;font-size:17px}.ddv.sales{font-size:13px}}
   .ddc{width:16px;flex:none;display:flex;visibility:hidden}
   .ddm li[aria-selected=true] .ddc{visibility:visible}
   .ddt{flex:1;min-width:0}
@@ -441,9 +447,12 @@ function dialSelectHtml(){
   const pr=j=>{ if(j===n) return 'Contact Sales'; const d=dialerPrice(S.dialer,j); return money(S.annual?d.a:d.q)+'/mo'; };
   const chev='<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>';
   const tick='<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>';
-  return `<div class="cfg"><div class="lr" id="ddl"><span>Dials per day</span></div>
-    <div class="dd" id="dd"><button type="button" class="ddb" id="ddb" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="ddl ddb"><span>${lab(i)}</span>${chev}</button>
-    <ul class="ddm" role="listbox" aria-labelledby="ddl">${st.map((_,j)=>`<li role="option" tabindex="-1" aria-selected="${j===i}"><span class="ddc">${tick}</span><span class="ddt">${lab(j)}</span><span class="ddp">${pr(j)}</span></li>`).join('')}</ul></div></div>`;
+  const pv=i===n?'Contact Sales':pr(i).replace('/mo','<small>/mo</small>');
+  return `<div class="cfg"><div class="ddrow"><div>
+    <div class="lr" id="ddl"><span>Dials per day</span></div>
+    <div class="dd" id="dd"><button type="button" class="ddb" id="ddb" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="ddl ddb"><span>${i===n?`${st[n-1]}+ dials`:`${st[i]} dials`}<span class="ddx"> per day</span></span>${chev}</button>
+    <ul class="ddm" role="listbox" aria-labelledby="ddl">${st.map((_,j)=>`<li role="option" tabindex="-1" aria-selected="${j===i}"><span class="ddc">${tick}</span><span class="ddt">${lab(j)}</span></li>`).join('')}</ul></div></div>
+    <div><div class="lr" id="dvl"><span>Price</span></div><div class="ddv${i===n?' sales':''}" role="status" aria-labelledby="dvl">${pv}</div></div></div></div>`;
 }
 function sliderHtml(){
   if(S.p==='calling') return dialSelectHtml();

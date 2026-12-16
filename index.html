@@ -156,6 +156,12 @@
   .card.adv .ddm li[aria-selected=true]{color:#1f3f9e}
   .card.adv .ddm{background:linear-gradient(180deg,rgba(44,88,196,.88) 0%,rgba(30,62,156,.92) 45%,rgba(19,42,107,.95) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 18px 40px rgba(10,24,70,.45)}
   .card.adv .ddm li[aria-selected=true]{background:linear-gradient(180deg,#fff 0%,#eef3ff 100%);box-shadow:inset 0 1px 0 #fff,0 2px 8px rgba(10,24,70,.25)}
+  .ddrow{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px}
+  .ddb&gt;span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ddv{margin-top:8px;height:50px;display:flex;align-items:baseline;justify-content:center;gap:2px;padding:14px 12px 0;border-radius:8px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:#fff;font:700 18px/22px var(--text);white-space:nowrap;overflow:hidden}
+  .ddv small{font-size:13px;font-weight:500;opacity:.75}
+  .ddv.sales{font-size:15px}
+  @media (max-width:480px){.ddrow{gap:8px}.ddb{padding:0 12px}.ddx{display:none}.ddv{padding:14px 6px 0;font-size:17px}.ddv.sales{font-size:13px}}
   .ddc{width:16px;flex:none;display:flex;visibility:hidden}
   .ddm li[aria-selected=true] .ddc{visibility:visible}
   .ddt{flex:1;min-width:0}
@@ -494,9 +500,12 @@ function dialSelectHtml(){
   const pr=j=&gt;{ if(j===n) return &#x27;Contact Sales&#x27;; const d=dialerPrice(S.dialer,j); return money(S.annual?d.a:d.q)+&#x27;/mo&#x27;; };
   const chev=&#x27;&lt;svg viewBox=&quot;0 0 16 16&quot; width=&quot;16&quot; height=&quot;16&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m4 6 4 4 4-4&quot;/&gt;&lt;/svg&gt;&#x27;;
   const tick=&#x27;&lt;svg viewBox=&quot;0 0 16 16&quot; width=&quot;16&quot; height=&quot;16&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m3.5 8.5 3 3 6-7&quot;/&gt;&lt;/svg&gt;&#x27;;
-  return `&lt;div class=&quot;cfg&quot;&gt;&lt;div class=&quot;lr&quot; id=&quot;ddl&quot;&gt;&lt;span&gt;Dials per day&lt;/span&gt;&lt;/div&gt;
-    &lt;div class=&quot;dd&quot; id=&quot;dd&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;ddb&quot; id=&quot;ddb&quot; aria-haspopup=&quot;listbox&quot; aria-expanded=&quot;false&quot; aria-labelledby=&quot;ddl ddb&quot;&gt;&lt;span&gt;${lab(i)}&lt;/span&gt;${chev}&lt;/button&gt;
-    &lt;ul class=&quot;ddm&quot; role=&quot;listbox&quot; aria-labelledby=&quot;ddl&quot;&gt;${st.map((_,j)=&gt;`&lt;li role=&quot;option&quot; tabindex=&quot;-1&quot; aria-selected=&quot;${j===i}&quot;&gt;&lt;span class=&quot;ddc&quot;&gt;${tick}&lt;/span&gt;&lt;span class=&quot;ddt&quot;&gt;${lab(j)}&lt;/span&gt;&lt;span class=&quot;ddp&quot;&gt;${pr(j)}&lt;/span&gt;&lt;/li&gt;`).join(&#x27;&#x27;)}&lt;/ul&gt;&lt;/div&gt;&lt;/div&gt;`;
+  const pv=i===n?&#x27;Contact Sales&#x27;:pr(i).replace(&#x27;/mo&#x27;,&#x27;&lt;small&gt;/mo&lt;/small&gt;&#x27;);
+  return `&lt;div class=&quot;cfg&quot;&gt;&lt;div class=&quot;ddrow&quot;&gt;&lt;div&gt;
+    &lt;div class=&quot;lr&quot; id=&quot;ddl&quot;&gt;&lt;span&gt;Dials per day&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;dd&quot; id=&quot;dd&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;ddb&quot; id=&quot;ddb&quot; aria-haspopup=&quot;listbox&quot; aria-expanded=&quot;false&quot; aria-labelledby=&quot;ddl ddb&quot;&gt;&lt;span&gt;${i===n?`${st[n-1]}+ dials`:`${st[i]} dials`}&lt;span class=&quot;ddx&quot;&gt; per day&lt;/span&gt;&lt;/span&gt;${chev}&lt;/button&gt;
+    &lt;ul class=&quot;ddm&quot; role=&quot;listbox&quot; aria-labelledby=&quot;ddl&quot;&gt;${st.map((_,j)=&gt;`&lt;li role=&quot;option&quot; tabindex=&quot;-1&quot; aria-selected=&quot;${j===i}&quot;&gt;&lt;span class=&quot;ddc&quot;&gt;${tick}&lt;/span&gt;&lt;span class=&quot;ddt&quot;&gt;${lab(j)}&lt;/span&gt;&lt;/li&gt;`).join(&#x27;&#x27;)}&lt;/ul&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div&gt;&lt;div class=&quot;lr&quot; id=&quot;dvl&quot;&gt;&lt;span&gt;Price&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ddv${i===n?&#x27; sales&#x27;:&#x27;&#x27;}&quot; role=&quot;status&quot; aria-labelledby=&quot;dvl&quot;&gt;${pv}&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;`;
 }
 function sliderHtml(){
   if(S.p===&#x27;calling&#x27;) return dialSelectHtml();
@@ -767,6 +776,12 @@ render();
   .card.adv .ddm li[aria-selected=true]{color:#1f3f9e}
   .card.adv .ddm{background:linear-gradient(180deg,rgba(44,88,196,.88) 0%,rgba(30,62,156,.92) 45%,rgba(19,42,107,.95) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 18px 40px rgba(10,24,70,.45)}
   .card.adv .ddm li[aria-selected=true]{background:linear-gradient(180deg,#fff 0%,#eef3ff 100%);box-shadow:inset 0 1px 0 #fff,0 2px 8px rgba(10,24,70,.25)}
+  .ddrow{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px}
+  .ddb&gt;span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ddv{margin-top:8px;height:50px;display:flex;align-items:baseline;justify-content:center;gap:2px;padding:14px 12px 0;border-radius:8px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:#fff;font:700 18px/22px var(--text);white-space:nowrap;overflow:hidden}
+  .ddv small{font-size:13px;font-weight:500;opacity:.75}
+  .ddv.sales{font-size:15px}
+  @media (max-width:480px){.ddrow{gap:8px}.ddb{padding:0 12px}.ddx{display:none}.ddv{padding:14px 6px 0;font-size:17px}.ddv.sales{font-size:13px}}
   .ddc{width:16px;flex:none;display:flex;visibility:hidden}
   .ddm li[aria-selected=true] .ddc{visibility:visible}
   .ddt{flex:1;min-width:0}
@@ -992,6 +1007,9 @@ render();
   .card.adv .ddm li:hover,.card.adv .ddm li:focus{background:rgba(31,63,158,.08)}
   .card.adv .ddm li[aria-selected=true]{background:linear-gradient(180deg,#fff 0%,#f3f6fe 100%);color:#1f3f9e;box-shadow:inset 0 1px 0 #fff,0 2px 8px rgba(19,42,107,.16)}
   .card.adv .ddp,.card.adv .ddm li[aria-selected=true] .ddp{color:#5b6a96}
+  .ddv{background:#faf9ff;border-color:#c9c4ef;color:var(--navy)}
+  .ddv small{color:#6d6c8c;opacity:1}
+  .card.adv .ddv{background:#f7f9fe;border-color:#bccaec;color:#1f3f9e}
   .cta{background:var(--brand);border-color:var(--brand);color:#fff}
   .card.adv .cta{background:#1f3f9e;border-color:#1f3f9e;color:#fff}
   .cta:hover{filter:brightness(1.08)}
@@ -1182,9 +1200,12 @@ function dialSelectHtml(){
   const pr=j=&gt;{ if(j===n) return &#x27;Contact Sales&#x27;; const d=dialerPrice(S.dialer,j); return money(S.annual?d.a:d.q)+&#x27;/mo&#x27;; };
   const chev=&#x27;&lt;svg viewBox=&quot;0 0 16 16&quot; width=&quot;16&quot; height=&quot;16&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m4 6 4 4 4-4&quot;/&gt;&lt;/svg&gt;&#x27;;
   const tick=&#x27;&lt;svg viewBox=&quot;0 0 16 16&quot; width=&quot;16&quot; height=&quot;16&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m3.5 8.5 3 3 6-7&quot;/&gt;&lt;/svg&gt;&#x27;;
-  return `&lt;div class=&quot;cfg&quot;&gt;&lt;div class=&quot;lr&quot; id=&quot;ddl&quot;&gt;&lt;span&gt;Dials per day&lt;/span&gt;&lt;/div&gt;
-    &lt;div class=&quot;dd&quot; id=&quot;dd&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;ddb&quot; id=&quot;ddb&quot; aria-haspopup=&quot;listbox&quot; aria-expanded=&quot;false&quot; aria-labelledby=&quot;ddl ddb&quot;&gt;&lt;span&gt;${lab(i)}&lt;/span&gt;${chev}&lt;/button&gt;
-    &lt;ul class=&quot;ddm&quot; role=&quot;listbox&quot; aria-labelledby=&quot;ddl&quot;&gt;${st.map((_,j)=&gt;`&lt;li role=&quot;option&quot; tabindex=&quot;-1&quot; aria-selected=&quot;${j===i}&quot;&gt;&lt;span class=&quot;ddc&quot;&gt;${tick}&lt;/span&gt;&lt;span class=&quot;ddt&quot;&gt;${lab(j)}&lt;/span&gt;&lt;span class=&quot;ddp&quot;&gt;${pr(j)}&lt;/span&gt;&lt;/li&gt;`).join(&#x27;&#x27;)}&lt;/ul&gt;&lt;/div&gt;&lt;/div&gt;`;
+  const pv=i===n?&#x27;Contact Sales&#x27;:pr(i).replace(&#x27;/mo&#x27;,&#x27;&lt;small&gt;/mo&lt;/small&gt;&#x27;);
+  return `&lt;div class=&quot;cfg&quot;&gt;&lt;div class=&quot;ddrow&quot;&gt;&lt;div&gt;
+    &lt;div class=&quot;lr&quot; id=&quot;ddl&quot;&gt;&lt;span&gt;Dials per day&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;dd&quot; id=&quot;dd&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;ddb&quot; id=&quot;ddb&quot; aria-haspopup=&quot;listbox&quot; aria-expanded=&quot;false&quot; aria-labelledby=&quot;ddl ddb&quot;&gt;&lt;span&gt;${i===n?`${st[n-1]}+ dials`:`${st[i]} dials`}&lt;span class=&quot;ddx&quot;&gt; per day&lt;/span&gt;&lt;/span&gt;${chev}&lt;/button&gt;
+    &lt;ul class=&quot;ddm&quot; role=&quot;listbox&quot; aria-labelledby=&quot;ddl&quot;&gt;${st.map((_,j)=&gt;`&lt;li role=&quot;option&quot; tabindex=&quot;-1&quot; aria-selected=&quot;${j===i}&quot;&gt;&lt;span class=&quot;ddc&quot;&gt;${tick}&lt;/span&gt;&lt;span class=&quot;ddt&quot;&gt;${lab(j)}&lt;/span&gt;&lt;/li&gt;`).join(&#x27;&#x27;)}&lt;/ul&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div&gt;&lt;div class=&quot;lr&quot; id=&quot;dvl&quot;&gt;&lt;span&gt;Price&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ddv${i===n?&#x27; sales&#x27;:&#x27;&#x27;}&quot; role=&quot;status&quot; aria-labelledby=&quot;dvl&quot;&gt;${pv}&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;`;
 }
 function sliderHtml(){
   if(S.p===&#x27;calling&#x27;) return dialSelectHtml();
