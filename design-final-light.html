@@ -88,12 +88,22 @@
   .card.adv .dseg button.on{color:#1f3f9e}
 
   .cfg{padding:20px 0}
-  .selw{position:relative;margin-top:8px;color:#fff}
-  .selw select{-webkit-appearance:none;appearance:none;width:100%;height:50px;padding:0 44px 0 16px;border-radius:12px;border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.12);color:inherit;font:600 16px/1 var(--text);cursor:pointer}
-  .selw select:hover{background:rgba(255,255,255,.18)}
-  .selw select:focus-visible{outline:2px solid #fff;outline-offset:2px}
-  .selw select option{color:#120155;background:#fff}
-  .selw svg{position:absolute;right:16px;top:50%;transform:translateY(-50%);pointer-events:none}
+  .dd{position:relative;margin-top:8px;z-index:30}
+  .ddb{width:100%;height:50px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 16px;border-radius:12px;border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.12);color:#fff;font:600 16px/1 var(--text);cursor:pointer;text-align:left}
+  .ddb:hover{background:rgba(255,255,255,.18)}
+  .ddb:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  .ddb svg{flex:none;transition:transform .2s}
+  .dd.open .ddb svg{transform:rotate(180deg)}
+  .ddm{display:none;position:absolute;left:0;right:0;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;background:#fff;border:1px solid #e4e1fa;border-radius:14px;box-shadow:0 16px 40px rgba(18,1,85,.28);max-height:min(500px,72vh);overflow-y:auto;overscroll-behavior:contain}
+  .dd.open .ddm{display:block}
+  .ddm li{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;color:var(--navy);font-size:14.5px;line-height:20px;font-weight:500;cursor:pointer;outline:none}
+  .ddm li:hover,.ddm li:focus{background:#f3f1ff}
+  .ddm li[aria-selected=true]{background:#ebe8ff;color:var(--brand);font-weight:600}
+  .ddc{width:16px;flex:none;display:flex;visibility:hidden}
+  .ddm li[aria-selected=true] .ddc{visibility:visible}
+  .ddt{flex:1;min-width:0}
+  .ddp{flex:none;font-size:13px;font-weight:500;color:#6f6a99}
+  .ddm li[aria-selected=true] .ddp{color:inherit}
   .lr{display:flex;justify-content:space-between;font-size:14px;line-height:21px}
   .lr span{opacity:.75}
   .lr b{font-weight:600}
@@ -299,11 +309,12 @@
   .new{color:#fff}
   .dp em{opacity:1;color:#6d6c8c}
 
-  .selw{color:#120155}
-  .selw select{background:#fff;border-color:#d3cff3}
-  .selw select:hover{background:#fff;border-color:#b9b4ec}
-  .card.adv .selw select{border-color:#c4d0ee}
-  .selw select:focus-visible{outline-color:var(--brand)}
+  .ddb{background:#fff;border-color:#d3cff3;color:var(--navy)}
+  .ddb:hover{background:#fff;border-color:#b9b4ec}
+  .ddb:focus-visible{outline-color:var(--brand)}
+  .card.adv .ddb{border-color:#c4d0ee}
+  .card.adv .ddm li:hover,.card.adv .ddm li:focus{background:#eff3fd}
+  .card.adv .ddm li[aria-selected=true]{background:#e3eafb;color:#1f3f9e}
   .cta{background:var(--brand);border-color:var(--brand);color:#fff}
   .card.adv .cta{background:#1f3f9e;border-color:#1f3f9e;color:#fff}
   .cta:hover{filter:brightness(1.08)}
@@ -490,9 +501,13 @@ function renderFeats(){
 // Dials Only picks its volume from a dropdown instead of a slider
 function dialSelectHtml(){
   const st=stops('calling'), n=st.length-1, i=S.vol.calling;
-  return `<div class="cfg"><label class="lr" for="dsel"><span>Dials per day</span></label>
-    <div class="selw"><select id="dsel">${st.map((t,j)=>`<option value="${j}"${j===i?' selected':''}>${j===n?`More than ${st[n-1]} (talk to sales)`:`${t} dials per day`}</option>`).join('')}</select>
-    <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></div></div>`;
+  const lab=j=>j===n?`More than ${st[n-1]} dials per day`:`${st[j]} dials per day`;
+  const pr=j=>{ if(j===n) return 'Contact Sales'; const d=dialerPrice(S.dialer,j); return money(S.annual?d.a:d.q)+'/mo'; };
+  const chev='<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>';
+  const tick='<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>';
+  return `<div class="cfg"><div class="lr" id="ddl"><span>Dials per day</span></div>
+    <div class="dd" id="dd"><button type="button" class="ddb" id="ddb" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="ddl ddb"><span>${lab(i)}</span>${chev}</button>
+    <ul class="ddm" role="listbox" aria-labelledby="ddl">${st.map((_,j)=>`<li role="option" tabindex="-1" aria-selected="${j===i}"><span class="ddc">${tick}</span><span class="ddt">${lab(j)}</span><span class="ddp">${pr(j)}</span></li>`).join('')}</ul></div></div>`;
 }
 function sliderHtml(){
   if(S.p==='calling') return dialSelectHtml();
@@ -627,12 +642,29 @@ function render(){
   // tapping the info icon shows its tooltip instead of ticking the add-on (touch screens have no hover)
   c.querySelectorAll('.tip').forEach(t=>t.onclick=e=>{e.stopPropagation();t.classList.toggle('show');});
   c.querySelectorAll('[data-stop]').forEach(b=>b.onclick=()=>{S.vol[S.p]=+b.dataset.stop;render();});
-  const ds=$('dsel'); if(ds) ds.onchange=()=>{ S.vol.calling=+ds.value; render(); $('dsel').focus(); };
+  // custom dials-per-day dropdown (styled listbox instead of the native select popup)
+  const dd=$('dd'); if(dd){
+    const b=$('ddb'), m=dd.querySelector('.ddm'), opts=[...m.children];
+    const open=()=>{ dd.classList.add('open'); b.setAttribute('aria-expanded','true'); const o=opts[S.vol.calling];
+      m.scrollTop=o.offsetTop-m.clientHeight/2+o.offsetHeight/2; o.focus({preventScroll:true}); };
+    const close=f=>{ dd.classList.remove('open'); b.setAttribute('aria-expanded','false'); if(f) b.focus(); };
+    const pick=j=>{ S.vol.calling=j; render(); $('ddb').focus(); };
+    b.onclick=()=>dd.classList.contains('open')?close():open();
+    b.onkeydown=e=>{ if(e.key==='ArrowDown'||e.key==='ArrowUp'){ e.preventDefault(); open(); } };
+    opts.forEach((o,j)=>{ o.onclick=()=>pick(j); o.onkeydown=e=>{ const k=e.key;
+      if(k==='ArrowDown'||k==='ArrowUp'){ e.preventDefault(); (opts[j+(k==='ArrowDown'?1:-1)]||o).focus(); }
+      else if(k==='Home'||k==='End'){ e.preventDefault(); opts[k==='Home'?0:opts.length-1].focus(); }
+      else if(k==='Enter'||k===' '){ e.preventDefault(); pick(j); }
+      else if(k==='Escape'){ e.preventDefault(); close(true); }
+      else if(k==='Tab') close(); }; });
+  }
   const r=$('rng'); if(r) r.oninput=()=>{ if(+r.value===S.vol[S.p]) return; S.vol[S.p]=+r.value; dragging=true; render(); dragging=false; };
 }
 function setBill(a){S.annual=a;$('b-annual').classList.toggle('on',a);$('b-quarter').classList.toggle('on',!a);render();}
 $('b-annual').onclick=()=>setBill(true);
 $('b-quarter').onclick=()=>setBill(false);
+// close the dials dropdown on any click outside it
+document.addEventListener('click',e=>{ const d=$('dd'); if(d&&d.classList.contains('open')&&!d.contains(e.target)){ d.classList.remove('open'); $('ddb').setAttribute('aria-expanded','false'); } });
 render();
 </script>
 </body>
