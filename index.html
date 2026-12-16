@@ -161,12 +161,19 @@
   .ddv{margin-top:8px;height:50px;display:flex;align-items:baseline;justify-content:center;gap:2px;padding:14px 12px 0;border-radius:8px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:#fff;font:700 18px/22px var(--text);white-space:nowrap;overflow:hidden}
   .ddv small{font-size:13px;font-weight:500;opacity:.75}
   .ddv.sales{font-size:15px}
-  .ddb,.ddv{background:linear-gradient(180deg,#fff 0%,#f1edff 100%);border-color:#fff;color:var(--brand);box-shadow:inset 0 1px 0 #fff,0 8px 22px rgba(20,4,80,.3)}
-  .ddb:hover{background:linear-gradient(180deg,#fff 0%,#e9e3ff 100%)}
-  .ddv{font-size:20px}
-  .ddv small{color:var(--brand);opacity:.7}
-  .card.adv .ddb,.card.adv .ddv,.card.adv .ddv small{color:#1f3f9e}
-  .card.adv .ddb,.card.adv .ddv{background:linear-gradient(180deg,#fff 0%,#eef3ff 100%);box-shadow:inset 0 1px 0 #fff,0 8px 22px rgba(10,24,70,.35)}
+  .qbar{position:relative;z-index:30;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);border-radius:12px;border:1px solid rgba(255,255,255,.55);background:linear-gradient(180deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,.13) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 12px 30px rgba(20,4,80,.3)}
+  .qbar .dd{margin:0}
+  .qbar .ddb{height:72px;border:0;border-radius:11px 0 0 11px;background:transparent;box-shadow:none;color:#fff;padding:0 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;row-gap:4px;column-gap:10px;text-align:left}
+  .qbar .ddb:hover{background:rgba(255,255,255,.08)}
+  .qbar .ddb svg{grid-column:2;grid-row:1/3}
+  .qk{font-size:11.5px;line-height:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+  .qv{font:600 18px/24px var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .qp{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:0 18px;border-left:1px solid rgba(255,255,255,.3);color:#fff;min-width:0}
+  .qbar .ddv{margin:0;height:auto;padding:0;border:0;background:none;box-shadow:none;justify-content:flex-start;color:#fff;font:700 22px/26px var(--text)}
+  .qbar .ddv small{color:inherit;opacity:.7}
+  .qbar .ddv.sales{font-size:17px}
+  .card.adv .qbar{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 12px 30px rgba(10,24,70,.38)}
+  @media (max-width:480px){.qbar{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.qbar .ddb,.qp{padding:0 12px}.qbar .ddb{height:64px}.qk{font-size:10.5px;letter-spacing:.05em}.qv{font-size:15px}.qbar .ddv{font-size:18px}.qbar .ddv small{font-size:12px}.qbar .ddv.sales{font-size:14px}}
   @media (max-width:480px){.ddrow{gap:8px}.ddb{padding:0 12px}.ddx{display:none}.ddv{padding:14px 6px 0;font-size:17px}.ddv.sales{font-size:13px}}
   .ddc{width:16px;flex:none;display:flex;visibility:hidden}
   .ddm li[aria-selected=true] .ddc{visibility:visible}
@@ -216,10 +223,10 @@
   .noadd-w{padding:14px 0 6px}
   .noadd{padding:14px 18px;border-radius:12px;background:rgba(12,6,70,.18);border:1px solid rgba(255,255,255,.2);font-size:14px;line-height:21px;color:rgba(255,255,255,.8)}
 
-  .stats{list-style:none;margin:-6px 0 22px;padding:18px 20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-radius:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+  .stats{list-style:none;margin:-6px 0 22px;padding:18px 20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-radius:12px;background:rgba(20,4,80,.14);border:1px solid rgba(255,255,255,.12)}
   .stats li{display:flex;flex-direction:column;gap:6px;min-width:0}
-  .stats b{font-size:20px;line-height:26px;font-weight:500;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .stats span{font-size:12px;line-height:16px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+  .stats b{font-size:18px;line-height:24px;font-weight:500;color:rgba(255,255,255,.92);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stats span{font-size:11.5px;line-height:16px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.6)}
   @media (max-width:480px){.stats{padding:14px;gap:8px;grid-template-columns:repeat(3,auto);justify-content:space-between}.stats b{font-size:16px;line-height:22px}.stats span{font-size:10.5px;letter-spacing:.05em}}
   .pills{list-style:none;margin:-6px 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:8px 6px}
   .pills li{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.28);font-size:12.5px;line-height:20px;font-weight:600;white-space:nowrap;box-shadow:0 1px 6px rgba(10,4,60,.13),inset 0 1px 0 rgba(255,255,255,.1)}
@@ -512,11 +519,10 @@ function dialSelectHtml(){
   const chev=&#x27;&lt;svg viewBox=&quot;0 0 16 16&quot; width=&quot;16&quot; height=&quot;16&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m4 6 4 4 4-4&quot;/&gt;&lt;/svg&gt;&#x27;;
   const tick=&#x27;&lt;svg viewBox=&quot;0 0 16 16&quot; width=&quot;16&quot; height=&quot;16&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m3.5 8.5 3 3 6-7&quot;/&gt;&lt;/svg&gt;&#x27;;
   const pv=i===n?&#x27;Contact Sales&#x27;:pr(i).replace(&#x27;/mo&#x27;,&#x27;&lt;small&gt;/mo&lt;/small&gt;&#x27;);
-  return `&lt;div class=&quot;cfg&quot;&gt;&lt;div class=&quot;ddrow&quot;&gt;&lt;div&gt;
-    &lt;div class=&quot;lr&quot; id=&quot;ddl&quot;&gt;&lt;span&gt;Dials per day&lt;/span&gt;&lt;/div&gt;
-    &lt;div class=&quot;dd&quot; id=&quot;dd&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;ddb&quot; id=&quot;ddb&quot; aria-haspopup=&quot;listbox&quot; aria-expanded=&quot;false&quot; aria-labelledby=&quot;ddl ddb&quot;&gt;&lt;span&gt;${i===n?`${st[n-1]}+ dials`:`${st[i]} dials`}&lt;span class=&quot;ddx&quot;&gt; per day&lt;/span&gt;&lt;/span&gt;${chev}&lt;/button&gt;
+  return `&lt;div class=&quot;cfg&quot;&gt;&lt;div class=&quot;qbar&quot;&gt;&lt;div&gt;
+    &lt;div class=&quot;dd&quot; id=&quot;dd&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;ddb&quot; id=&quot;ddb&quot; aria-haspopup=&quot;listbox&quot; aria-expanded=&quot;false&quot;&gt;&lt;span class=&quot;qk&quot; id=&quot;ddl&quot;&gt;Dials per day&lt;/span&gt;&lt;span class=&quot;qv&quot;&gt;${i===n?`${st[n-1]}+ dials`:`${st[i]} dials`}&lt;span class=&quot;ddx&quot;&gt; per day&lt;/span&gt;&lt;/span&gt;${chev}&lt;/button&gt;
     &lt;ul class=&quot;ddm&quot; role=&quot;listbox&quot; aria-labelledby=&quot;ddl&quot;&gt;${st.map((_,j)=&gt;`&lt;li role=&quot;option&quot; tabindex=&quot;-1&quot; aria-selected=&quot;${j===i}&quot;&gt;&lt;span class=&quot;ddc&quot;&gt;${tick}&lt;/span&gt;&lt;span class=&quot;ddt&quot;&gt;${lab(j)}&lt;/span&gt;&lt;/li&gt;`).join(&#x27;&#x27;)}&lt;/ul&gt;&lt;/div&gt;&lt;/div&gt;
-    &lt;div&gt;&lt;div class=&quot;lr&quot; id=&quot;dvl&quot;&gt;&lt;span&gt;Price&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ddv${i===n?&#x27; sales&#x27;:&#x27;&#x27;}&quot; role=&quot;status&quot; aria-labelledby=&quot;dvl&quot;&gt;${pv}&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;`;
+    &lt;div class=&quot;qp&quot;&gt;&lt;span class=&quot;qk&quot; id=&quot;dvl&quot;&gt;Price&lt;/span&gt;&lt;div class=&quot;ddv${i===n?&#x27; sales&#x27;:&#x27;&#x27;}&quot; role=&quot;status&quot; aria-labelledby=&quot;dvl&quot;&gt;${pv}&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;`;
 }
 function sliderHtml(){
   if(S.p===&#x27;calling&#x27;) return dialSelectHtml();
@@ -792,12 +798,19 @@ render();
   .ddv{margin-top:8px;height:50px;display:flex;align-items:baseline;justify-content:center;gap:2px;padding:14px 12px 0;border-radius:8px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:#fff;font:700 18px/22px var(--text);white-space:nowrap;overflow:hidden}
   .ddv small{font-size:13px;font-weight:500;opacity:.75}
   .ddv.sales{font-size:15px}
-  .ddb,.ddv{background:linear-gradient(180deg,#fff 0%,#f1edff 100%);border-color:#fff;color:var(--brand);box-shadow:inset 0 1px 0 #fff,0 8px 22px rgba(20,4,80,.3)}
-  .ddb:hover{background:linear-gradient(180deg,#fff 0%,#e9e3ff 100%)}
-  .ddv{font-size:20px}
-  .ddv small{color:var(--brand);opacity:.7}
-  .card.adv .ddb,.card.adv .ddv,.card.adv .ddv small{color:#1f3f9e}
-  .card.adv .ddb,.card.adv .ddv{background:linear-gradient(180deg,#fff 0%,#eef3ff 100%);box-shadow:inset 0 1px 0 #fff,0 8px 22px rgba(10,24,70,.35)}
+  .qbar{position:relative;z-index:30;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);border-radius:12px;border:1px solid rgba(255,255,255,.55);background:linear-gradient(180deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,.13) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 12px 30px rgba(20,4,80,.3)}
+  .qbar .dd{margin:0}
+  .qbar .ddb{height:72px;border:0;border-radius:11px 0 0 11px;background:transparent;box-shadow:none;color:#fff;padding:0 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;row-gap:4px;column-gap:10px;text-align:left}
+  .qbar .ddb:hover{background:rgba(255,255,255,.08)}
+  .qbar .ddb svg{grid-column:2;grid-row:1/3}
+  .qk{font-size:11.5px;line-height:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+  .qv{font:600 18px/24px var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .qp{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:0 18px;border-left:1px solid rgba(255,255,255,.3);color:#fff;min-width:0}
+  .qbar .ddv{margin:0;height:auto;padding:0;border:0;background:none;box-shadow:none;justify-content:flex-start;color:#fff;font:700 22px/26px var(--text)}
+  .qbar .ddv small{color:inherit;opacity:.7}
+  .qbar .ddv.sales{font-size:17px}
+  .card.adv .qbar{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 12px 30px rgba(10,24,70,.38)}
+  @media (max-width:480px){.qbar{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.qbar .ddb,.qp{padding:0 12px}.qbar .ddb{height:64px}.qk{font-size:10.5px;letter-spacing:.05em}.qv{font-size:15px}.qbar .ddv{font-size:18px}.qbar .ddv small{font-size:12px}.qbar .ddv.sales{font-size:14px}}
   @media (max-width:480px){.ddrow{gap:8px}.ddb{padding:0 12px}.ddx{display:none}.ddv{padding:14px 6px 0;font-size:17px}.ddv.sales{font-size:13px}}
   .ddc{width:16px;flex:none;display:flex;visibility:hidden}
   .ddm li[aria-selected=true] .ddc{visibility:visible}
@@ -847,10 +860,10 @@ render();
   .noadd-w{padding:14px 0 6px}
   .noadd{padding:14px 18px;border-radius:12px;background:rgba(12,6,70,.18);border:1px solid rgba(255,255,255,.2);font-size:14px;line-height:21px;color:rgba(255,255,255,.8)}
 
-  .stats{list-style:none;margin:-6px 0 22px;padding:18px 20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-radius:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+  .stats{list-style:none;margin:-6px 0 22px;padding:18px 20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-radius:12px;background:rgba(20,4,80,.14);border:1px solid rgba(255,255,255,.12)}
   .stats li{display:flex;flex-direction:column;gap:6px;min-width:0}
-  .stats b{font-size:20px;line-height:26px;font-weight:500;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .stats span{font-size:12px;line-height:16px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+  .stats b{font-size:18px;line-height:24px;font-weight:500;color:rgba(255,255,255,.92);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stats span{font-size:11.5px;line-height:16px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.6)}
   @media (max-width:480px){.stats{padding:14px;gap:8px;grid-template-columns:repeat(3,auto);justify-content:space-between}.stats b{font-size:16px;line-height:22px}.stats span{font-size:10.5px;letter-spacing:.05em}}
   .pills{list-style:none;margin:-6px 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:8px 6px}
   .pills li{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.28);font-size:12.5px;line-height:20px;font-weight:600;white-space:nowrap;box-shadow:0 1px 6px rgba(10,4,60,.13),inset 0 1px 0 rgba(255,255,255,.1)}
@@ -996,7 +1009,7 @@ render();
   .list li{color:#43428c}
   .list li::before{border-color:#b9b8d6;color:var(--brand)}
   .list em{opacity:1;color:#7a7995}
-  .stats{background:#fff;border-color:#dbd8f4;box-shadow:0 1px 4px rgba(80,78,228,.09)}
+  .stats{background:#f6f5fc;border-color:#e6e3f6}
   .stats b{color:var(--navy)}
   .stats span{color:#6d6c8c}
   .card.adv .stats{border-color:#c4d0ee}
@@ -1037,15 +1050,17 @@ render();
   .ddv{background:#faf9ff;border-color:#c9c4ef;color:var(--navy)}
   .ddv small{color:#6d6c8c;opacity:1}
   .card.adv .ddv{background:#f7f9fe;border-color:#bccaec;color:#1f3f9e}
-  .ddb,.ddv{border:1.5px solid var(--brand);box-shadow:0 0 0 3px rgba(80,78,228,.12),0 6px 16px rgba(80,78,228,.14)}
-  .ddb{background:#fff;color:var(--brand)}
-  .ddb:hover{background:#faf9ff;border-color:var(--brand)}
-  .ddv{background:linear-gradient(180deg,#f3f1ff 0%,#e9e6ff 100%);color:var(--brand)}
-  .ddv small{color:var(--brand);opacity:.7}
-  .card.adv .ddb,.card.adv .ddv{border-color:#1f3f9e;box-shadow:0 0 0 3px rgba(31,63,158,.12),0 6px 16px rgba(31,63,158,.14);color:#1f3f9e}
-  .card.adv .ddb{background:#fff}
-  .card.adv .ddv{background:linear-gradient(180deg,#f1f5fe 0%,#e4ebfb 100%)}
-  .card.adv .ddv small{color:#1f3f9e}
+  .qbar{background:#fff;border:1.5px solid var(--brand);box-shadow:0 0 0 4px rgba(80,78,228,.1),0 8px 20px rgba(80,78,228,.12)}
+  .qbar .ddb{color:var(--navy)}
+  .qbar .ddb:hover{background:#f8f7ff}
+  .qbar .ddb svg{color:var(--brand)}
+  .qk{color:#6d6c8c;opacity:1}
+  .qp{background:#f4f2ff;border-left-color:#dcd8f6;border-radius:0 10px 10px 0}
+  .qbar .ddv{color:var(--brand)}
+  .card.adv .qbar{border-color:#1f3f9e;box-shadow:0 0 0 4px rgba(31,63,158,.1),0 8px 20px rgba(31,63,158,.12)}
+  .card.adv .qbar .ddb svg,.card.adv .qbar .ddv{color:#1f3f9e}
+  .card.adv .qp{background:#f1f5fe;border-left-color:#cfd9f1}
+  .card.adv .qbar .ddv{background:none}
   .cta{background:var(--brand);border-color:var(--brand);color:#fff}
   .card.adv .cta{background:#1f3f9e;border-color:#1f3f9e;color:#fff}
   .cta:hover{filter:brightness(1.08)}
@@ -1237,11 +1252,10 @@ function dialSelectHtml(){
   const chev=&#x27;&lt;svg viewBox=&quot;0 0 16 16&quot; width=&quot;16&quot; height=&quot;16&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m4 6 4 4 4-4&quot;/&gt;&lt;/svg&gt;&#x27;;
   const tick=&#x27;&lt;svg viewBox=&quot;0 0 16 16&quot; width=&quot;16&quot; height=&quot;16&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m3.5 8.5 3 3 6-7&quot;/&gt;&lt;/svg&gt;&#x27;;
   const pv=i===n?&#x27;Contact Sales&#x27;:pr(i).replace(&#x27;/mo&#x27;,&#x27;&lt;small&gt;/mo&lt;/small&gt;&#x27;);
-  return `&lt;div class=&quot;cfg&quot;&gt;&lt;div class=&quot;ddrow&quot;&gt;&lt;div&gt;
-    &lt;div class=&quot;lr&quot; id=&quot;ddl&quot;&gt;&lt;span&gt;Dials per day&lt;/span&gt;&lt;/div&gt;
-    &lt;div class=&quot;dd&quot; id=&quot;dd&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;ddb&quot; id=&quot;ddb&quot; aria-haspopup=&quot;listbox&quot; aria-expanded=&quot;false&quot; aria-labelledby=&quot;ddl ddb&quot;&gt;&lt;span&gt;${i===n?`${st[n-1]}+ dials`:`${st[i]} dials`}&lt;span class=&quot;ddx&quot;&gt; per day&lt;/span&gt;&lt;/span&gt;${chev}&lt;/button&gt;
+  return `&lt;div class=&quot;cfg&quot;&gt;&lt;div class=&quot;qbar&quot;&gt;&lt;div&gt;
+    &lt;div class=&quot;dd&quot; id=&quot;dd&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;ddb&quot; id=&quot;ddb&quot; aria-haspopup=&quot;listbox&quot; aria-expanded=&quot;false&quot;&gt;&lt;span class=&quot;qk&quot; id=&quot;ddl&quot;&gt;Dials per day&lt;/span&gt;&lt;span class=&quot;qv&quot;&gt;${i===n?`${st[n-1]}+ dials`:`${st[i]} dials`}&lt;span class=&quot;ddx&quot;&gt; per day&lt;/span&gt;&lt;/span&gt;${chev}&lt;/button&gt;
     &lt;ul class=&quot;ddm&quot; role=&quot;listbox&quot; aria-labelledby=&quot;ddl&quot;&gt;${st.map((_,j)=&gt;`&lt;li role=&quot;option&quot; tabindex=&quot;-1&quot; aria-selected=&quot;${j===i}&quot;&gt;&lt;span class=&quot;ddc&quot;&gt;${tick}&lt;/span&gt;&lt;span class=&quot;ddt&quot;&gt;${lab(j)}&lt;/span&gt;&lt;/li&gt;`).join(&#x27;&#x27;)}&lt;/ul&gt;&lt;/div&gt;&lt;/div&gt;
-    &lt;div&gt;&lt;div class=&quot;lr&quot; id=&quot;dvl&quot;&gt;&lt;span&gt;Price&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ddv${i===n?&#x27; sales&#x27;:&#x27;&#x27;}&quot; role=&quot;status&quot; aria-labelledby=&quot;dvl&quot;&gt;${pv}&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;`;
+    &lt;div class=&quot;qp&quot;&gt;&lt;span class=&quot;qk&quot; id=&quot;dvl&quot;&gt;Price&lt;/span&gt;&lt;div class=&quot;ddv${i===n?&#x27; sales&#x27;:&#x27;&#x27;}&quot; role=&quot;status&quot; aria-labelledby=&quot;dvl&quot;&gt;${pv}&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;`;
 }
 function sliderHtml(){
   if(S.p===&#x27;calling&#x27;) return dialSelectHtml();
